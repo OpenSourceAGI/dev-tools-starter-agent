@@ -18,206 +18,65 @@ export default function PrivacyPage() {
       </div>
 
       <h1 className="my-4 text-3xl font-bold text-gray-800 font-variant-caps">
-        {APP_NAME} Terms of Service and Privacy Policy
+        {APP_NAME} Privacy Policy
       </h1>
       <p className="my-4">
         {LAST_REVISED_DATE && <strong>Revised Date: {LAST_REVISED_DATE}</strong>}
+      </p>
+      <p className="my-4">
+        Looking for the rules that govern your use of the Services? See our{" "}
+        <Link href="/legal/terms" className="underline">
+          Terms of Service
+        </Link>
+        .
       </p>
 
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
         1. Introduction
       </h2>
       <p className="my-4">
-        These Terms of Service (&quot;Terms&quot;) govern your use of {APP_NAME}
-        &apos;s products and services, along with any associated apps, software,
-        and websites (together, our &quot;Services&quot;). These Terms are a
-        contract between you and {APP_NAME}, and they include our Acceptable Use
-        Policy. By accessing our Services, you agree to these Terms.
-      </p>
-
-      <p className="my-4">
-        This document also describes how {APP_NAME} (&quot;we&quot;,
+        This Privacy Policy describes how {APP_NAME} (&quot;we&quot;,
         &quot;us,&quot; &quot;our&quot;) collects, uses and discloses
         information about individuals who use our websites, applications,
         services, tools and features, purchase our products or otherwise
         interact with us (collectively, the &quot;Services&quot;). For the
-        purposes of this document, &quot;you&quot; and &quot;your&quot; means
-        you as the user of the Services, whether you are a customer, website
-        visitor, job applicant, representative of a company with whom we do
-        business, or another individual whose information we have collected
+        purposes of this Privacy Policy, &quot;you&quot; and &quot;your&quot;
+        means you as the user of the Services, whether you are a customer,
+        website visitor, job applicant, representative of a company with whom we
+        do business, or another individual whose information we have collected
         pursuant to this Privacy Policy. Please note that the Services are
         designed for users in the United States only and are not intended for
         users located outside the United States.
       </p>
 
       <p className="my-4">
-        Please read this document carefully. By using any of the Services, you
-        agree to the collection, use, and disclosure of your information as
-        described in this document. If you do not agree to these terms, please
-        do not use or access the Services.
+        Please read this Privacy Policy carefully. By using any of the Services,
+        you agree to the collection, use, and disclosure of your information as
+        described in this Privacy Policy. If you do not agree, please do not use
+        or access the Services. Your use of the Services is also governed by our{" "}
+        <Link href="/legal/terms" className="underline">
+          Terms of Service
+        </Link>
+        .
       </p>
 
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        2. Changes to These Terms
+        2. Changes to This Privacy Policy
       </h2>
       <p className="my-4">
-        We may revise and update these Terms at our discretion. We may modify
-        this document from time to time, in which case we will update the
-        &quot;Last Updated&quot; date at the top of this document. If we make
-        material changes to the way in which we use or disclose information we
-        collect, we will use reasonable efforts to notify you (such as by
+        We may modify this Privacy Policy from time to time, in which case we
+        will update the &quot;Revised Date&quot; at the top of this page. If we
+        make material changes to the way in which we use or disclose information
+        we collect, we will use reasonable efforts to notify you (such as by
         emailing you at the last email address you provided us, by posting
         notice of such changes on the Services, or by other means consistent
         with applicable law) and will take additional steps as required by
-        applicable law. If you continue to access the Services after we post the
-        updated Terms, you agree to the updated Terms. If you do not agree to
-        any updates to this document, please do not continue using or accessing
-        the Services.
+        applicable law. If you do not agree to any updates to this Privacy
+        Policy, please do not continue using or accessing the Services.
       </p>
 
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        3. Artificial Intelligence Ethical Use Policy
-      </h2>
-
-      <h3 className="my-4 text-xl font-medium text-gray-500 font-variant-caps">
-        3.1 Trust, But Verify Outputs
-      </h3>
-      <p className="my-4">
-        Artificial intelligence and large language models (LLMs) are frontier
-        technologies that are still improving in accuracy, reliability and
-        safety. When you use our Services, you acknowledge and agree:
-      </p>
-      <ol className="list-decimal pl-5 my-4">
-        <li>
-          Outputs may not always be accurate and may contain material
-          inaccuracies even if they appear accurate because of their level of
-          detail or specificity.
-        </li>
-        <li>
-          You should not rely on any Outputs without independently confirming
-          their accuracy.
-        </li>
-        <li>
-          The Services and any Outputs may not reflect correct, current, or
-          complete information.
-        </li>
-      </ol>
-
-      <h3 className="my-4 text-xl font-medium text-gray-500 font-variant-caps">
-        3.2 Privacy Protection
-      </h3>
-      <p className="my-4">
-        Don&apos;t compromise the privacy of others, including:
-      </p>
-      <ol className="list-decimal pl-5 my-4">
-        <li>
-          Collecting, processing, disclosing, inferring or generating personal
-          data without complying with applicable legal requirements
-        </li>
-        <li>
-          Using biometric systems for identification or assessment, including
-          facial recognition
-        </li>
-        <li>
-          Facilitating spyware, communications surveillance, or unauthorized
-          monitoring of individuals
-        </li>
-      </ol>
-
-      <h3 className="my-4 text-xl font-medium text-gray-500 font-variant-caps">
-        3.3 Safety and Rights Protection
-      </h3>
-      <p className="my-4">
-        Don&apos;t perform or facilitate activities that may significantly
-        impair the safety, wellbeing, or rights of others, including:
-      </p>
-      <ol className="list-decimal pl-5 my-4">
-        <li>
-          Providing tailored legal, medical/health, or financial advice without
-          review by a qualified professional and disclosure of the use of AI
-          assistance and its potential limitations
-        </li>
-        <li>
-          Making high-stakes automated decisions in domains that affect an
-          individual&apos;s safety, rights or well-being
-        </li>
-        <li>Facilitating real money gambling or payday lending</li>
-        <li>
-          Engaging in political campaigning or lobbying, including generating
-          campaign materials personalized to or targeted at specific
-          demographics
-        </li>
-        <li>Deterring people from participation in democratic processes</li>
-      </ol>
-
-      <h3 className="my-4 text-xl font-medium text-gray-500 font-variant-caps">
-        3.4 Truthfulness and Transparency
-      </h3>
-      <p className="my-4">
-        Don&apos;t misuse our platform to cause harm by intentionally deceiving
-        or misleading others, including:
-      </p>
-      <ol className="list-decimal pl-5 my-4">
-        <li>
-          Generating or promoting disinformation, misinformation, or false
-          online engagement
-        </li>
-        <li>
-          Impersonating another individual or organization without consent or
-          legal right
-        </li>
-        <li>Engaging in or promoting academic dishonesty</li>
-        <li>
-          Failing to ensure that automated systems disclose to people that they
-          are interacting with AI, unless it&apos;s obvious from the context
-        </li>
-      </ol>
-
-      <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        4. Account Creation and Access
-      </h2>
-      <p className="my-4">
-        <strong>Your {APP_NAME} Account:</strong> To access our Services, we may
-        ask you to create an Account. You agree to provide correct, current, and
-        complete Account information. You may not share your Account login
-        information with anyone else. You are responsible for all activity
-        occurring under your Account.
-      </p>
-      <p className="my-4">
-        You may close your Account at any time by contacting us at {APP_EMAIL}.
-      </p>
-
-      <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        5. Use of Our Services
-      </h2>
-      <p className="my-4">
-        You may access and use our Services only in compliance with our Terms,
-        our Acceptable Use Policy, and any guidelines or supplemental terms we
-        may post on the Services (the &quot;Permitted Use&quot;).
-      </p>
-      <p className="my-4">
-        You may not access or use, or help another person to access or use, our
-        Services in any manner that violates these Terms or applicable laws.
-      </p>
-
-      <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        6. Prompts, Outputs, and Materials
-      </h2>
-      <p className="my-4">
-        You may be allowed to submit text or other materials to our Services for
-        processing (we call these &quot;Prompts&quot;). Our Services may
-        generate responses based on your Prompts (we call these
-        &quot;Outputs&quot;). Prompts and Outputs collectively are
-        &quot;Materials.&quot;
-      </p>
-      <p className="my-4">
-        You are responsible for all Prompts you submit to our Services. By
-        submitting Prompts, you represent and warrant that you have all
-        necessary rights and permissions.
-      </p>
-
-      <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        7. Privacy Policy{" "}
+        3. Collection and Use of Your Information
       </h2>
       <p className="my-4">
         When you use or access the Services, we collect certain categories of
@@ -225,7 +84,7 @@ export default function PrivacyPage() {
       </p>
 
       <h3 className="my-4 text-xl font-medium text-gray-500 font-variant-caps">
-        7.1 Information You Provide to Us
+        3.1 Information You Provide to Us
       </h3>
       <p className="my-4">
         Some features of the Services may require you to directly provide us
@@ -266,7 +125,7 @@ export default function PrivacyPage() {
       </ol>
 
       <h3 className="my-4 text-xl font-medium text-gray-500 font-variant-caps">
-        7.2 Information We Collect Automatically
+        3.2 Information We Collect Automatically
       </h3>
       <p className="my-4">
         We also automatically collect certain information about your interaction
@@ -290,11 +149,11 @@ export default function PrivacyPage() {
         We use Usage Data to tailor features and content to you, run analytics
         and better understand user interaction with the Services. For more
         information on how we use Tracking Technologies and your choices, see
-        section 8, Cookies and Other Tracking Technologies.
+        section 4, Cookies and Other Tracking Technologies.
       </p>
 
       <h3 className="my-4 text-xl font-medium text-gray-500 font-variant-caps">
-        7.3 Information Collected From Other Sources
+        3.3 Information Collected From Other Sources
       </h3>
       <p className="my-4">
         We may obtain information about you from outside sources, including
@@ -318,7 +177,7 @@ export default function PrivacyPage() {
         accordance with this document. We are not responsible for the accuracy
         of the information provided to us by third parties and are not
         responsible for any third party&apos;s policies or practices. For more
-        information, see section 11, Third Party Websites and Links.
+        information, see section 7, Third Party Websites and Links.
       </p>
 
       <p className="my-4">
@@ -348,7 +207,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        8. Cookies and Other Tracking Technologies
+        4. Cookies and Other Tracking Technologies
       </h2>
       <p className="my-4">
         Most browsers accept cookies automatically, but you may be able to
@@ -389,7 +248,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        9. Disclosure of Your Information
+        5. Disclosure of Your Information
       </h2>
       <p className="my-4">
         We may disclose your information to third parties for legitimate
@@ -431,7 +290,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        10. Social Features
+        6. Social Features
       </h2>
       <p className="my-4">
         Certain features of the Services may allow you to initiate interactions
@@ -444,11 +303,11 @@ export default function PrivacyPage() {
         accessible may be publicly displayed by the third-party service. Both we
         and the third party may have access to information about you and your
         use of both the Services and the third-party service. For more
-        information, see section 11, Third Party Websites and Links.
+        information, see section 7, Third Party Websites and Links.
       </p>
 
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        11. Third Party Websites and Links
+        7. Third Party Websites and Links
       </h2>
       <p className="my-4">
         We may provide links to third-party websites or platforms. If you follow
@@ -465,7 +324,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        12. Children&apos;s Privacy
+        8. Children&apos;s Privacy
       </h2>
       <p className="my-4">
         Children under the age of 13 are not permitted to use the Services, and
@@ -479,7 +338,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        13. Data Security and Retention
+        9. Data Security and Retention
       </h2>
       <p className="my-4">
         Despite our reasonable efforts to protect your information, no security
@@ -507,7 +366,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        14. California Residents
+        10. California Residents
       </h2>
       <p className="my-4">
         This section applies to you only if you are a California resident
@@ -518,7 +377,7 @@ export default function PrivacyPage() {
       </p>
 
       <h3 className="my-4 text-xl font-medium text-gray-500 font-variant-caps">
-        14.1 Processing of Personal Information
+        10.1 Processing of Personal Information
       </h3>
       <p className="my-4">
         In the preceding 12 months, we collected and disclosed for a business
@@ -554,11 +413,11 @@ export default function PrivacyPage() {
       <p className="my-4">
         The specific business or commercial purposes for which we collect your
         personal information and the categories of sources from which we collect
-        your personal information are described in section 7, Collection and Use
+        your personal information are described in section 3, Collection and Use
         Your Information. We only use and disclose sensitive personal
         information for the purposes specified in the CCPA. The criteria we use
         to determine how long to retain your personal information is described
-        in section 13, Data Security and Retention.
+        in section 9, Data Security and Retention.
       </p>
       <p className="my-4">
         We disclosed personal information over the preceding 12 months for the
@@ -581,7 +440,7 @@ export default function PrivacyPage() {
       </ol>
 
       <h3 className="my-4 text-xl font-medium text-gray-500 font-variant-caps">
-        14.2 Selling and/or Sharing of Personal Information
+        10.2 Selling and/or Sharing of Personal Information
       </h3>
       <p className="my-4">
         We do not &quot;sell&quot; or &quot;share&quot; (as those terms are
@@ -592,7 +451,7 @@ export default function PrivacyPage() {
       </p>
 
       <h3 className="my-4 text-xl font-medium text-gray-500 font-variant-caps">
-        14.3 Your California Privacy Rights
+        10.3 Your California Privacy Rights
       </h3>
       <p className="my-4">
         As a California resident, you may have the rights listed below in
@@ -647,44 +506,12 @@ export default function PrivacyPage() {
         that the agent provide proof you have authorized them to act on your
         behalf, and we may need you to verify your identity directly with us.
       </p>
-
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        15. Feedback
+        11. How to Contact Us
       </h2>
       <p className="my-4">
-        If you provide Feedback to us, you agree that we may use the Feedback
-        however we choose without any obligation or payment to you.
-      </p>
-
-      <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        16. Disclaimer of Warranties and Limitations of Liability
-      </h2>
-      <p className="my-4">
-        The services are provided &quot;as is&quot; and &quot;as available&quot;
-        without warranties of any kind. {APP_NAME} disclaims all warranties,
-        express or implied.
-      </p>
-      <p className="my-4">
-        To the fullest extent permissible under applicable law, {APP_NAME} shall
-        not be liable for any indirect, incidental, special, consequential, or
-        punitive damages, or any loss of profits or revenues.
-      </p>
-
-      <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        17. Termination
-      </h2>
-      <p className="my-4">
-        We may suspend or terminate your access to the Services at any time if
-        we believe that you have breached these Terms, or if we must do so to
-        comply with law.
-      </p>
-
-      <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
-        18. How to Contact Us
-      </h2>
-      <p className="my-4">
-        Should you have any questions about our privacy practices, these Terms
-        of Service, or this document, please email us at {APP_EMAIL}
+        Should you have any questions about our privacy practices or this
+        Privacy Policy, please email us at {APP_EMAIL}
       </p>
     </main>
   );

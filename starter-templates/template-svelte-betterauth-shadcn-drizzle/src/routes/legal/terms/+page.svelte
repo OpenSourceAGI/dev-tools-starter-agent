@@ -13,6 +13,7 @@
     
     <h1>{APP_NAME} Terms of Service</h1>
     <p><strong>Revised Date: {LAST_REVISED_DATE}</strong></p>
+    <p>For how we collect, use and disclose your information, see our <a href="/legal/privacy">Privacy Policy</a>.</p>
     
 
     <ol><h2>1. Introduction</h2></ol>

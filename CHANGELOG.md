@@ -4,6 +4,7 @@ A month-by-month summary of this repository's history, generated from `git log`.
 
 ## November 2026
 
+- Split the **combined Terms of Service and Privacy Policy page** in `template-nextjs-harness-cloudflare` and `template-svelte-betterauth-shadcn-drizzle` into separate `/legal/terms` and `/legal/privacy` routes, cross-linked, with separate footer links.
 - **Replaced the T3 Chat provider with Venice** in `ask-ai-button` (`venice`, opens `venice.ai/chat`).
 - Listed **QwkSearch and Perplexity first** in `ask-ai-button`, so they lead the dropdown, the default provider list and the Ctrl/Cmd+Enter target.
 - Added an **AI services comparison table** to the `ask-ai-button` README and docs page, plus a collapsible table of other self-hosted and specialist tools.
