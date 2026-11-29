@@ -23,6 +23,13 @@ export default function TermsPage({ params }: { params: { lang: string } }) {
       <p className="my-4">
         <strong>Revised Date: {LAST_REVISED_DATE}</strong>
       </p>
+      <p className="my-4">
+        For how we collect, use and disclose your information, see our{" "}
+        <Link href="/legal/privacy" className="underline">
+          Privacy Policy
+        </Link>
+        .
+      </p>
 
       <h2 className="mt-8 mb-4 text-2xl font-semibold text-gray-700 font-variant-caps">
         1. Introduction

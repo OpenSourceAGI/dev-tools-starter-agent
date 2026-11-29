@@ -16,7 +16,7 @@ export const DEV = typeof window !== "undefined" && window.location.hostname.inc
     { url: "/docs/", text: "Documentation", icon: "BookOpen" },
     { url: "/blog", text: "Blog", icon: "Newspaper" },
     { url: "/support", text: "Support", icon: "MessageCircle" },
-    { url: "/privacy", text: "Privacy", icon: "Lock" },
-    { url: "/terms", text: "Terms", icon: "FileText" },
+    { url: "/legal/privacy", text: "Privacy Policy", icon: "Lock" },
+    { url: "/legal/terms", text: "Terms of Service", icon: "FileText" },
     { url: "/about", text: "About", icon: "Info" },
   ];
