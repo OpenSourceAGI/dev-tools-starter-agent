@@ -108,6 +108,16 @@ describe("analyzeRemoteRepository", () => {
     expect(res.files!.map((f) => f.pkg).sort()).toEqual(["a", "b"]);
   });
 
+  it("groups top-level files under the shared root package", async () => {
+    fetchMock.mockResolvedValueOnce(
+      ok(await zipOf({ "one.ts": "export const one = 1;", "two.ts": "export const two = 1;", "a/x.ts": "" })),
+    );
+    const res = await analyzeRemoteRepository("https://example.com/x.zip");
+    const pkgOf = Object.fromEntries(res.files!.map((f) => [f.path, f.pkg]));
+    expect(pkgOf["one.ts"]).toBe("root");
+    expect(pkgOf["two.ts"]).toBe("root");
+  });
+
   it("handles an empty archive", async () => {
     fetchMock.mockResolvedValueOnce(ok(await zipOf({})));
     const res = await analyzeRemoteRepository("https://example.com/empty.zip");
