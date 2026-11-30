@@ -1,6 +1,6 @@
 
 <p align="center">
-    <img width="600px" src="https://i.imgur.com/TTJBLxo.png" />
+    <img src="https://i.imgur.com/Fg66xwF.png" />
 </p>
 
 <!-- template-git-repo:badges:start -->
