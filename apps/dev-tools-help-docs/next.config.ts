@@ -25,6 +25,9 @@ async function createNextConfig(): Promise<NextConfig> {
     serverExternalPackages: [
       'ts-morph',
       'typescript',
+      // code-tree-graph's analyzer; newer releases require the optional
+      // `@typescript/native` at module scope, which Turbopack cannot bundle.
+      '@typescript-eslint/typescript-estree',
       'oxc-transform',
       'twoslash',
       'twoslash-protocol',
