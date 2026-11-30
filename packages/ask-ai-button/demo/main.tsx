@@ -11,16 +11,42 @@ import {
 const markdownUrl = "./sample.md";
 
 // QwkSearch's follow-up generator; if the API can't be reached from this
-// origin, fall back to a fixed list so the demo still shows the section.
+// origin, fall back to fixed lists (a new one on each Suggest) so the demo
+// still shows the section.
 const fromQwkSearch = qwkSearchSuggestions();
+const fallbackSets = [
+  [
+    "How do I install the package and render the button in a Fumadocs page header?",
+    "What is the difference between Link to page and Include page text?",
+    "How do I add my own AI provider, such as an internal API?",
+    "What happens when the page is too long to fit in a provider's URL?",
+  ],
+  [
+    "Can I show the floating action button on every page instead of the header?",
+    "How do I theme the panel to match my site's colors?",
+    "How are suggested questions generated and cached for each page?",
+    "Which providers can I limit the dropdown to?",
+  ],
+];
+let fallbackRound = 0;
 const suggestedQuestions = (ctx: SuggestionContext) =>
   fromQwkSearch(ctx)
     .then((list) => (list.length ? list : Promise.reject()))
-    .catch(() => [
-      "How do I install the package?",
-      "Where do I render the button in my docs layout?",
-      "How do I add my own AI provider?",
-    ]);
+    .catch(
+      () =>
+        new Promise<string[]>((resolve) =>
+          setTimeout(
+            () =>
+              resolve(
+                fallbackSets[
+                  (ctx.refresh ? ++fallbackRound : fallbackRound) %
+                    fallbackSets.length
+                ],
+              ),
+            400,
+          ),
+        ),
+    );
 
 function App() {
   const [floating, setFloating] = useState(false);

@@ -16,6 +16,8 @@ export const QWKSEARCH_API_URL = "https://api.qwksearch.com";
 export interface SuggestionContext extends PageContext {
   /** The page's Markdown or visible text. Missing if it couldn't be loaded. */
   content?: string;
+  /** True when the visitor pressed Suggest to get a fresh set. */
+  refresh?: boolean;
 }
 
 /** Static questions, or a function that produces them for the page. */

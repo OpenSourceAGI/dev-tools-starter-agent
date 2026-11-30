@@ -81,16 +81,45 @@ export const askAIButtonCss = `
   background: transparent; color: inherit; font: inherit;
 }
 .aai-input::placeholder { color: var(--aai-muted); }
-.aai-suggestions { display: flex; flex-direction: column; gap: 0.25rem; }
+.aai-ask { position: relative; }
+.aai-ask .aai-input { min-height: 3.5rem; padding-right: 2.5rem; }
+.aai-send {
+  position: absolute; right: 0.375rem; bottom: 0.375rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: 0.5rem;
+  background: var(--aai-primary); color: var(--aai-primary-fg); cursor: pointer;
+}
+.aai-send:hover { opacity: 0.9; }
+.aai-send:disabled { opacity: 0.5; cursor: default; }
+.aai-send:focus-visible { outline: 2px solid var(--aai-primary); outline-offset: 2px; }
+.aai-suggestions { display: flex; flex-direction: column; gap: 0.375rem; }
+.aai-suggestions-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .aai-suggestions-label { font-size: 0.75rem; font-weight: 500; color: var(--aai-muted); }
-.aai-suggestions-loading { font-size: 0.75rem; color: var(--aai-muted); padding: 0.25rem 0; }
+.aai-suggest-btn {
+  display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.125rem 0.375rem;
+  border: 0; border-radius: 0.375rem; background: transparent; color: var(--aai-muted);
+  font: inherit; font-size: 0.75rem; cursor: pointer;
+}
+.aai-suggest-btn:hover:not(:disabled) { background: var(--aai-accent); color: var(--aai-fg); }
+.aai-suggest-btn:disabled { cursor: default; }
+.aai-suggest-btn:focus-visible { outline: 2px solid var(--aai-primary); outline-offset: 2px; }
+.aai-suggest-btn svg { width: 0.75rem; height: 0.75rem; }
+.aai-spin { animation: aai-spin 900ms linear infinite; }
+@keyframes aai-spin { to { transform: rotate(360deg); } }
+.aai-suggestions-loading, .aai-suggestions-error { font-size: 0.75rem; color: var(--aai-muted); padding: 0.25rem 0; }
+.aai-suggestions-error { color: #dc2626; }
+.aai-suggestions-list { display: flex; flex-direction: column; gap: 0.25rem; }
 .aai-suggestion {
-  display: block; width: 100%; padding: 0.375rem 0.5rem;
-  border: 1px solid var(--aai-border); border-radius: 0.5rem;
-  background: transparent; color: inherit; font: inherit; font-size: 0.8125rem;
+  display: flex; align-items: flex-start; gap: 0.375rem; width: 100%; padding: 0.4375rem 0.5rem;
+  border: 1px solid transparent; border-radius: 0.5rem;
+  background: transparent; color: inherit; font: inherit; font-size: 0.8125rem; line-height: 1.2rem;
   text-align: left; cursor: pointer; transition: background-color 120ms;
 }
-.aai-suggestion:hover, .aai-suggestion[aria-pressed="true"] { background: var(--aai-accent); }
+.aai-suggestion span { min-width: 0; overflow-wrap: anywhere; }
+.aai-suggestion .aai-suggestion-chevron { width: 0.875rem; height: 0.875rem; margin-top: 0.1875rem; color: var(--aai-muted); }
+.aai-suggestions-list:not(:has([aria-pressed="true"])) .aai-suggestion:first-child { background: var(--aai-accent); }
+.aai-suggestion:hover { background: var(--aai-accent); }
+.aai-suggestion[aria-pressed="true"] { background: var(--aai-accent); border-color: var(--aai-border); }
 .aai-suggestion:focus-visible { outline: 2px solid var(--aai-primary); outline-offset: 2px; }
 .aai-modes { display: flex; padding: 0.125rem; gap: 0.125rem; border: 1px solid var(--aai-border); border-radius: 0.5rem; }
 .aai-mode {
@@ -135,7 +164,7 @@ export const askAIButtonCss = `
 .aai-fab-root.aai-pos-bottom-right .aai-panel { right: 0; left: auto; }
 .aai-fab-root.aai-pos-bottom-left .aai-panel { left: 0; right: auto; }
 .aai-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .aai-panel { animation: none; } .aai-fab, .aai-chevron { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .aai-panel { animation: none; } .aai-fab, .aai-chevron { transition: none; } .aai-spin { animation: none; } }
 `;
 
 /** Add the stylesheet to `document.head` once, unless `enabled` is false. */

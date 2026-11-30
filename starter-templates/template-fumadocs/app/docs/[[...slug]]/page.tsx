@@ -12,7 +12,8 @@ import {
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/mdx-components';
 import type { Metadata } from 'next';
-import { AskAIButton, CopyPageButton } from 'ask-ai-button';
+import { CopyPageButton } from 'ask-ai-button';
+import { PageAskAIButton } from '@/components/ask-ai/page-ask-ai-button';
 import { Breadcrumb } from '@/components/fumadocs/layout/breadcrumb';
 import { docsConfig } from '@/lib/fumadocs/customize-docs';
 import { getGithubLastEdit } from 'fumadocs-core/content/github';
@@ -51,7 +52,7 @@ export default async function Page(props: {
       <DocsBody>
         <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
           <CopyPageButton markdownUrl={`${page.url}.mdx`} />
-          <AskAIButton
+          <PageAskAIButton
             markdownUrl={`${page.url}.mdx`}
             title={page.data.title}
             githubUrl={docsConfig.githubDocs ? `${docsConfig.githubDocs}/${page.path}` : undefined}

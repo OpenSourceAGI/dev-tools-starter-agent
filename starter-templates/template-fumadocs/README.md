@@ -196,6 +196,16 @@ import { AskAIButton } from 'ask-ai-button';
 />
 ```
 
+##### Suggested questions
+
+The Ask AI dropdown shows four follow-up questions generated from the page, with a **Suggest** button to regenerate them. Clicking one fills the message box; sending honors the *Link to page* / *Include page text* toggle.
+
+- `components/ask-ai/page-ask-ai-button.tsx` wires `AskAIButton` to the loader (a client component, because the loader is a function).
+- `app/docs/api/ask-ai/suggestions/route.ts` takes `{ title, content }` and returns `{ questions, source }`. It calls any OpenAI-compatible chat API when `AI_API_KEY` is set (`AI_BASE_URL` and `AI_MODEL` are optional); otherwise it answers with questions built from the page's headings (`source: "headings"`).
+- `lib/ask-ai/suggestions.ts` holds the editable `SUGGESTED_QUESTIONS_PROMPT`, the reply parser and the heading fallback.
+
+Questions are cached per page in the browser, so reopening the dropdown does not call the model again.
+
 Both components are included automatically on every docs page via the page template.
 
 ---
