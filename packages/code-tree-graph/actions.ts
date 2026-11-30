@@ -110,7 +110,7 @@ export async function analyzeRemoteRepository(url: string): Promise<{ success: b
       const analysis = analyzeFileContent(relativePath, entry.content);
       if (!analysis) continue;
 
-      const pkg = relativePath.split("/")[0];
+      const pkg = relativePath.includes("/") ? relativePath.split("/")[0] : "root";
       const id = relativePath.replace(/[^a-zA-Z0-9]/g, "_");
       const name = path.basename(relativePath);
       const description = inferDescription(entry.content);

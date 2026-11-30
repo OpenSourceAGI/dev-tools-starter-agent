@@ -38,6 +38,21 @@ export function widenClusterLabels(container: HTMLElement) {
 }
 
 /**
+ * Mermaid draws C4 boundary titles in a hard-coded `#444444` and ignores the
+ * boundary's `$fontColor`, which is unreadable on the dark background. Give
+ * each title the colour of its boundary's border instead.
+ */
+export function colorBoundaryLabels(container: HTMLElement) {
+  container.querySelectorAll('rect[stroke-dasharray]').forEach((rect) => {
+    const stroke = rect.getAttribute('stroke');
+    if (!stroke || !rect.parentElement) return;
+    rect.parentElement.querySelectorAll(':scope > text[fill="#444444"]').forEach((text) => {
+      text.setAttribute('fill', stroke);
+    });
+  });
+}
+
+/**
  * Parses a rendered Mermaid SVG string to extract the inner content and
  * dimensions needed by svg-toolbelt.
  */

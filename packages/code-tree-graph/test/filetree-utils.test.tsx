@@ -20,7 +20,7 @@ import {
   Highlight,
   resolveLocalImport,
 } from "../components/code-tree/filetree-utils";
-import { parseMermaidSvg, widenClusterLabels } from "../components/codegraph/pan-zoom-controller";
+import { colorBoundaryLabels, parseMermaidSvg, widenClusterLabels } from "../components/codegraph/pan-zoom-controller";
 import { cn } from "../utils";
 
 const analysis = (over: Partial<NonNullable<FileTreeNode["analysis"]>> = {}) => ({
@@ -268,6 +268,17 @@ describe("mermaid svg helpers", () => {
     const el = document.createElement("div");
     el.innerHTML = '<svg><g class="node"></g></svg>';
     expect(() => widenClusterLabels(el)).not.toThrow();
+  });
+
+  it("colorBoundaryLabels gives C4 boundary titles their border colour", () => {
+    const el = document.createElement("div");
+    el.innerHTML =
+      '<svg><g><rect stroke="#0284c7" stroke-dasharray="7.0,7.0"></rect>' +
+      '<text fill="#444444">api2client</text><text fill="#444444">[CONTAINER]</text></g>' +
+      '<g><rect></rect><text fill="#444444">other</text></g></svg>';
+    colorBoundaryLabels(el);
+    const fills = [...el.querySelectorAll("text")].map((t) => t.getAttribute("fill"));
+    expect(fills).toEqual(["#0284c7", "#0284c7", "#444444"]);
   });
 });
 
