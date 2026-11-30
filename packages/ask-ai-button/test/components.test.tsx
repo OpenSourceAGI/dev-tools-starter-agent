@@ -144,11 +144,90 @@ describe("AskAIPanel suggested questions", () => {
     });
   });
 
-  it("hides the section when the loader fails", async () => {
-    const loader = vi.fn().mockRejectedValue(new Error("nope"));
+  it("shows an error with a retry when the loader fails", async () => {
+    const loader = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("nope"))
+      .mockResolvedValueOnce(["Second try?"]);
     render(<AskAIPanel {...props} inline suggestedQuestions={loader} />);
+    await screen.findByRole("alert");
+    fireEvent.click(screen.getByRole("button", { name: /Suggest/ }));
+    await screen.findByRole("button", { name: "Second try?" });
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("caches per page and regenerates when Suggest is pressed", async () => {
+    const loader = vi
+      .fn()
+      .mockResolvedValueOnce(["Q1?", "Q2?", "Q3?", "Q4?"])
+      .mockResolvedValueOnce(["Fresh 1?", "Fresh 2?", "Fresh 3?", "Fresh 4?"]);
+    const first = render(
+      <AskAIPanel {...props} inline suggestedQuestions={loader} />,
+    );
+    await screen.findByRole("button", { name: "Q1?" });
+    first.unmount();
+
+    render(<AskAIPanel {...props} inline suggestedQuestions={loader} />);
+    await screen.findByRole("button", { name: "Q1?" });
+    expect(loader).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole("button", { name: /Suggest/ }));
+    await screen.findByRole("button", { name: "Fresh 1?" });
+    expect(loader).toHaveBeenCalledTimes(2);
+    expect(loader.mock.calls[1][0]).toMatchObject({ refresh: true });
+    expect(screen.queryByRole("button", { name: "Q1?" })).toBeNull();
+    expect(
+      screen.getAllByRole("button").filter((b) => b.className === "aai-suggestion"),
+    ).toHaveLength(4);
+  });
+
+  it("has no Suggest button for a fixed list", () => {
+    render(
+      <AskAIPanel {...props} inline suggestedQuestions={["Only one?"]} />,
+    );
+    expect(screen.queryByRole("button", { name: /Suggest/ })).toBeNull();
+  });
+
+  it("sends a picked suggestion to a provider in link and content modes", async () => {
+    render(
+      <AskAIPanel
+        {...props}
+        inline
+        suggestedQuestions={["What does it cost?"]}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "What does it cost?" }));
+    fireEvent.click(screen.getByRole("button", { name: "Claude" }));
+    expect(decodeURIComponent(open.mock.calls[0][0] as string)).toContain(
+      "What does it cost?",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Include page text" }));
     await waitFor(() =>
-      expect(screen.queryByText("Suggested questions")).toBeNull(),
+      expect(
+        screen.getByRole("button", { name: "Claude" }).hasAttribute("disabled"),
+      ).toBe(false),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Claude" }));
+    const url = decodeURIComponent(open.mock.calls[1][0] as string);
+    expect(url).toContain("<page>");
+    expect(url).toContain("What does it cost?");
+  });
+
+  it("sends the typed question to the first provider from the send button", () => {
+    render(
+      <AskAIPanel {...props} inline providers={["claude", "chatgpt"]} />,
+    );
+    fireEvent.change(screen.getByRole("textbox"), {
+      target: { value: "Own question" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Send to first provider" }));
+    expect(open).toHaveBeenCalledTimes(1);
+    expect(decodeURIComponent(open.mock.calls[0][0] as string)).toContain(
+      "claude.ai",
+    );
+    expect(decodeURIComponent(open.mock.calls[0][0] as string)).toContain(
+      "Own question",
     );
   });
 

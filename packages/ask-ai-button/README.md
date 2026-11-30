@@ -140,7 +140,15 @@ A loader receives the page (`pageUrl`, `markdownUrl`, `title`) and its text as
 `content`, and can return questions from anywhere. To use your own model with
 the same prompt, call `buildSuggestionsPrompt({ query, article })` and turn the
 reply into questions with `parseSuggestions(reply)`. The section stays hidden
-when the list is empty or the loader fails.
+when the list is empty.
+
+When `suggestedQuestions` is a loader, the section gets a **Suggest** button
+that regenerates the questions (the loader's context then has `refresh: true`)
+and a loading and an error state with retry. Results are cached per page, so
+reopening the dropdown doesn't ask again. Each question is a row you can click
+to fill the message box; the arrow button beside the box sends it to the first
+provider, and picking a provider honors the Link to page / Include page text
+toggle as usual.
 
 ### Choosing providers
 
@@ -225,6 +233,7 @@ file extraction, MCP, notes, storage sync, browser tooling and IDE integration.
 | `placeholder`, `heading` | — | Text in the panel. `heading={null}` hides the header. |
 | `suggestedQuestions` | — | A list of questions, or `(page) => string[] \| Promise<string[]>` such as `qwkSearchSuggestions()`. |
 | `suggestionsLabel` | `"Suggested questions"` | Label above them; `null` hides it. |
+| `suggestLabel` | `"Suggest"` | Text of the button that regenerates loader-made questions. |
 | `onSend` | — | `({ provider, prompt, href })` after each send — for analytics. |
 | `injectStyles` | `true` | Set `false` if you ship `askAIButtonCss` yourself. |
 | `variant` | `dropdown` | `dropdown` or `fab`. |
