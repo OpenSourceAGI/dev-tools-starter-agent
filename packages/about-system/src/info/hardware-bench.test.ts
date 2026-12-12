@@ -71,9 +71,9 @@ beforeEach(() => {
 });
 
 describe("bench (CPU)", () => {
-  it("formats score, rank and percentile for the fuzzy-matched CPU", () => {
+  it("formats the Top percentile for the fuzzy-matched CPU", () => {
     resolveCpu("AMD Ryzen 9 7950X");
-    expect(h.bench(ctx())).toBe("3k #1 Top 1%");
+    expect(h.bench(ctx())).toBe("Top 1%");
   });
 
   it("is empty with no CPU name or no fuzzy match", () => {
@@ -92,11 +92,11 @@ describe("bench (CPU)", () => {
     resolveCpu("AMD Ryzen 9 7950X");
     files.existing = new Set(["src/bench/cpu-geekbench.json"]);
     files.data = { "src/bench/cpu-geekbench.json": JSON.stringify(CPU_TABLE) };
-    expect(h.bench(ctx())).toBe("3k #1 Top 1%");
+    expect(h.bench(ctx())).toBe("Top 1%");
 
     files.existing = new Set(["./bench/cpu-geekbench.json"]);
     files.data = { "./bench/cpu-geekbench.json": JSON.stringify(CPU_TABLE) };
-    expect(h.bench(ctx())).toBe("3k #1 Top 1%");
+    expect(h.bench(ctx())).toBe("Top 1%");
   });
 
   it("falls back to the module-relative path when no known location exists", () => {
@@ -115,12 +115,12 @@ describe("bench (CPU)", () => {
 
 describe("cpu_bench_info", () => {
   it.each([
-    ["AMD Ryzen 9 7950X", "Geekbench 6: 3k (Rank #1, Top 1%) - AMD"],
-    ["Intel Core i9-13900K", "Geekbench 6: 3k (Rank #2, Top 17%) - Intel"],
-    ["Apple M2 Pro", "Geekbench 6: 3k (Rank #3, Top 34%) - ARM"],
-    ["Qualcomm Snapdragon X Elite", "Geekbench 6: 3k (Rank #4, Top 50%) - ARM"],
-    ["AMD EPYC 7763", "Geekbench 6: 2k (Rank #5, Top 67%) - AMD"],
-    ["Mystery Chip 9000", "Geekbench 6: 1k (Rank #6, Top 84%) - Unknown"],
+    ["AMD Ryzen 9 7950X", "Top 1% - AMD"],
+    ["Intel Core i9-13900K", "Top 17% - Intel"],
+    ["Apple M2 Pro", "Top 34% - ARM"],
+    ["Qualcomm Snapdragon X Elite", "Top 50% - ARM"],
+    ["AMD EPYC 7763", "Top 67% - AMD"],
+    ["Mystery Chip 9000", "Top 84% - Unknown"],
   ])("labels %s with its architecture", (name, expected) => {
     resolveCpu(name);
     expect(h.cpu_bench_info(ctx())).toBe(expected);
@@ -153,9 +153,9 @@ describe("cpu_bench_info", () => {
 });
 
 describe("gpu_bench", () => {
-  it("formats the fuzzy-matched GPU", () => {
+  it("formats the Top percentile for the fuzzy-matched GPU", () => {
     resolveGpu("GeForce RTX 4090");
-    expect(h.gpu_bench(ctx())).toBe("300k #1 Top 1%");
+    expect(h.gpu_bench(ctx())).toBe("Top 1%");
   });
 
   it("is empty with no GPU, no match, or a bad table; serves cache", () => {
@@ -172,10 +172,10 @@ describe("gpu_bench", () => {
     resolveGpu("GeForce RTX 4090");
     files.existing = new Set(["src/bench/gpu-geekbench.json"]);
     files.data = { "src/bench/gpu-geekbench.json": JSON.stringify(GPU_TABLE) };
-    expect(h.gpu_bench(ctx())).toBe("300k #1 Top 1%");
+    expect(h.gpu_bench(ctx())).toBe("Top 1%");
     files.existing = new Set(["./bench/gpu-geekbench.json"]);
     files.data = { "./bench/gpu-geekbench.json": JSON.stringify(GPU_TABLE) };
-    expect(h.gpu_bench(ctx())).toBe("300k #1 Top 1%");
+    expect(h.gpu_bench(ctx())).toBe("Top 1%");
     files.existing = new Set();
     files.data = {};
     expect(h.gpu_bench(ctx())).toBe("");
@@ -184,10 +184,10 @@ describe("gpu_bench", () => {
 
 describe("gpu_bench_info", () => {
   it.each([
-    ["GeForce RTX 4090", "Geekbench 6: 300k (Rank #1, Top 1%) - NVIDIA"],
-    ["Radeon RX 7900 XTX", "Geekbench 6: 200k (Rank #2, Top 25%) - AMD"],
-    ["Intel Arc A770", "Geekbench 6: 100k (Rank #3, Top 50%) - Intel"],
-    ["Obscure Accelerator", "Geekbench 6: 50k (Rank #4, Top 75%) - Unknown"],
+    ["GeForce RTX 4090", "Top 1% - NVIDIA"],
+    ["Radeon RX 7900 XTX", "Top 25% - AMD"],
+    ["Intel Arc A770", "Top 50% - Intel"],
+    ["Obscure Accelerator", "Top 75% - Unknown"],
   ])("labels %s with its vendor", (name, expected) => {
     resolveGpu(name);
     expect(h.gpu_bench_info(ctx())).toBe(expected);

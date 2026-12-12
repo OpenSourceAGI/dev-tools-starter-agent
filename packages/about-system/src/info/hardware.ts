@@ -12,16 +12,15 @@ import { getCachedValue, setCachedValue } from "../cache/cache";
 import Fuse from "fuse.js";
 
 /**
- * Formats a Geekbench score in whole thousands with its rank and the share of
- * the table scoring above it.
+ * Formats a Geekbench score as a top-percentile label only (no raw score or
+ * absolute rank — those are less meaningful than "how many are faster").
  * @param score - Raw Geekbench score
- * @param rank - Rank in the benchmark table (1 = fastest)
  * @param scores - Every score in the benchmark table
- * @returns Score, rank and top percentile
- * @example formatBench(20512, 68, scores) // "21k #68 Top 7%"
+ * @returns Top percentile label
+ * @example formatBench(20512, scores) // "Top 7%"
  */
-export function formatBench(score: number, rank: number, scores: number[]): string {
-  return `${Math.round(score / 1000)}k #${rank} Top ${topPercent(score, scores)}%`;
+export function formatBench(score: number, scores: number[]): string {
+  return `Top ${topPercent(score, scores)}%`;
 }
 
 /**
@@ -245,11 +244,11 @@ export function screen_resolution(): string {
 }
 
 /**
- * Gets CPU benchmark score and rank from Geekbench 6 data
- * Uses fuzzy matching to find similar CPU models
+ * Gets CPU Geekbench 6 top-percentile from the bundled benchmark table.
+ * Uses fuzzy matching to find similar CPU models.
  * @param context - Info context with cache
- * @returns Benchmark info with score and rank, or empty string
- * @example "38k #1 Top 1%", "21k #68 Top 7%"
+ * @returns Top percentile label, or empty string
+ * @example "Top 1%", "Top 7%"
  */
 export function bench(context: InfoContext): string {
   const cached = getCachedValue(context.cache, "bench");
@@ -301,7 +300,7 @@ export function bench(context: InfoContext): string {
     const results = fuse.search(cpuName);
     if (results.length > 0) {
       const match = results[0].item;
-      const result = formatBench(match.score, match.rank, scores.map((item) => item[1]));
+      const result = formatBench(match.score, scores.map((item) => item[1]));
       setCachedValue(context.cache, "bench", result);
       return result;
     }
@@ -314,11 +313,11 @@ export function bench(context: InfoContext): string {
 }
 
 /**
- * Gets detailed CPU benchmark information from Geekbench 6 data
- * Includes score, rank, and architecture type (ARM/Intel/AMD)
+ * Gets detailed CPU Geekbench 6 top-percentile with architecture type
+ * (ARM/Intel/AMD). Omits raw score and absolute rank.
  * @param context - Info context with cache
- * @returns Detailed benchmark info with architecture, or empty string
- * @example "Geekbench 6: 38k (Rank #1, Top 1%) - ARM", "Geekbench 6: 21k (Rank #68, Top 7%) - Intel"
+ * @returns Top percentile with architecture, or empty string
+ * @example "Top 1% - ARM", "Top 7% - Intel"
  */
 export function cpu_bench_info(context: InfoContext): string {
   const cached = getCachedValue(context.cache, "cpu_bench_info");
@@ -374,8 +373,6 @@ export function cpu_bench_info(context: InfoContext): string {
     const results = fuse.search(cpuName);
     if (results.length > 0) {
       const match = results[0].item;
-      const score = Math.round(match.score / 1000);
-      const rank = match.rank;
       const top = topPercent(match.score, scores.map((item) => item[1]));
 
       // Detect architecture type
@@ -390,7 +387,7 @@ export function cpu_bench_info(context: InfoContext): string {
         arch = "ARM";
       }
 
-      const result = `Geekbench 6: ${score}k (Rank #${rank}, Top ${top}%) - ${arch}`;
+      const result = `Top ${top}% - ${arch}`;
       setCachedValue(context.cache, "cpu_bench_info", result);
       return result;
     }
@@ -403,11 +400,11 @@ export function cpu_bench_info(context: InfoContext): string {
 }
 
 /**
- * Gets GPU benchmark score and rank from Geekbench 6 data
- * Uses fuzzy matching to find similar GPU models
+ * Gets GPU Geekbench 6 top-percentile from the bundled benchmark table.
+ * Uses fuzzy matching to find similar GPU models.
  * @param context - Info context with cache
- * @returns Benchmark info with score and rank, or empty string
- * @example "38k #1 Top 1%", "21k #68 Top 7%"
+ * @returns Top percentile label, or empty string
+ * @example "Top 1%", "Top 7%"
  */
 export function gpu_bench(context: InfoContext): string {
   const cached = getCachedValue(context.cache, "gpu_bench");
@@ -459,7 +456,7 @@ export function gpu_bench(context: InfoContext): string {
     const results = fuse.search(gpuName);
     if (results.length > 0) {
       const match = results[0].item;
-      const result = formatBench(match.score, match.rank, scores.map((item) => item[1]));
+      const result = formatBench(match.score, scores.map((item) => item[1]));
       setCachedValue(context.cache, "gpu_bench", result);
       return result;
     }
@@ -472,11 +469,11 @@ export function gpu_bench(context: InfoContext): string {
 }
 
 /**
- * Gets detailed GPU benchmark information from Geekbench 6 data
- * Includes score, rank, and vendor detection
+ * Gets detailed GPU Geekbench 6 top-percentile with vendor detection
+ * (NVIDIA/AMD/Intel). Omits raw score and absolute rank.
  * @param context - Info context with cache
- * @returns Detailed benchmark info with vendor, or empty string
- * @example "Geekbench 6: 38k (Rank #1, Top 1%) - NVIDIA", "Geekbench 6: 21k (Rank #68, Top 7%) - AMD"
+ * @returns Top percentile with vendor, or empty string
+ * @example "Top 1% - NVIDIA", "Top 7% - AMD"
  */
 export function gpu_bench_info(context: InfoContext): string {
   const cached = getCachedValue(context.cache, "gpu_bench_info");
@@ -532,8 +529,6 @@ export function gpu_bench_info(context: InfoContext): string {
     const results = fuse.search(gpuName);
     if (results.length > 0) {
       const match = results[0].item;
-      const score = Math.round(match.score / 1000);
-      const rank = match.rank;
       const top = topPercent(match.score, scores.map((item) => item[1]));
 
       // Detect vendor from GPU name
@@ -557,7 +552,7 @@ export function gpu_bench_info(context: InfoContext): string {
         vendor = "Intel";
       }
 
-      const result = `Geekbench 6: ${score}k (Rank #${rank}, Top ${top}%) - ${vendor}`;
+      const result = `Top ${top}% - ${vendor}`;
       setCachedValue(context.cache, "gpu_bench_info", result);
       return result;
     }

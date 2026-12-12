@@ -123,54 +123,50 @@ export interface SystemInfo {
   gpu: string;
 
   /**
-   * CPU benchmark score from Geekbench 6 multi-core
-   * Shows performance score (in thousands) and ranking position
+   * CPU Geekbench 6 multi-core top percentile
    * Uses fuzzy matching to find similar CPU models from Top 1000 list
    * Empty string if CPU not found or benchmark data unavailable
    *
    * @example
-   * - "38k #1 Top 1%" (top performing CPU)
-   * - "21k #68 Top 7%" (mid-range CPU)
+   * - "Top 1%" (top performing CPU)
+   * - "Top 7%" (mid-range CPU)
    * - "" (CPU not in benchmark database)
    */
   bench: string;
 
   /**
-   * Detailed CPU benchmark information from Geekbench 6 multi-core
-   * Shows score, rank, and architecture type (ARM/Intel/AMD)
+   * Detailed CPU Geekbench 6 top percentile with architecture (ARM/Intel/AMD)
    * Uses fuzzy matching to find similar CPU models
    * Empty string if CPU not found or benchmark data unavailable
    *
    * @example
-   * - "Geekbench 6: 38k (Rank #1, Top 1%) - ARM" (Apple M4 Ultra)
-   * - "Geekbench 6: 21k (Rank #68, Top 7%) - Intel" (Intel Core i9)
-   * - "Geekbench 6: 19k (Rank #91, Top 10%) - AMD" (AMD Ryzen 9 7950X)
+   * - "Top 1% - ARM" (Apple M4 Ultra)
+   * - "Top 7% - Intel" (Intel Core i9)
+   * - "Top 10% - AMD" (AMD Ryzen 9 7950X)
    * - "" (CPU not in benchmark database)
    */
   cpu_bench_info: string;
 
   /**
-   * GPU benchmark score from Geekbench 6 OpenCL
-   * Shows performance score (in thousands) and ranking position
+   * GPU Geekbench 6 OpenCL top percentile
    * Uses fuzzy matching to find similar GPU models from benchmark data
    * Empty string if GPU not found or benchmark data unavailable
    *
    * @example
-   * - "38k #1 Top 1%" (top performing GPU)
-   * - "21k #68 Top 7%" (mid-range GPU)
+   * - "Top 1%" (top performing GPU)
+   * - "Top 7%" (mid-range GPU)
    * - "" (GPU not in benchmark database)
    */
   gpu_bench: string;
 
   /**
-   * Detailed GPU benchmark information from Geekbench 6 OpenCL
-   * Shows score, rank, and vendor type (NVIDIA/AMD/Intel)
+   * Detailed GPU Geekbench 6 top percentile with vendor (NVIDIA/AMD/Intel)
    * Uses fuzzy matching to find similar GPU models
    * Empty string if GPU not found or benchmark data unavailable
    *
    * @example
-   * - "Geekbench 6: 38k (Rank #1, Top 1%) - NVIDIA" (NVIDIA GPU)
-   * - "Geekbench 6: 21k (Rank #68, Top 7%) - AMD" (AMD GPU)
+   * - "Top 1% - NVIDIA" (NVIDIA GPU)
+   * - "Top 7% - AMD" (AMD GPU)
    * - "" (GPU not in benchmark database)
    */
   gpu_bench_info: string;
