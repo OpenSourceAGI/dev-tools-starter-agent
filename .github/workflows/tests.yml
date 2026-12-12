@@ -1,15 +1,15 @@
-# Runs every package that has a test suite and ships the results to Codecov
+# Runs every package/app that has a test suite and ships the results to Codecov
 # Test Analytics, which tracks run times, failure rates and flakiness per test
 # and comments the failing ones on the pull request.
 #
-# Each package brings its own runner (bun, vitest, jest), so the matrix carries
+# Each entry brings its own runner (bun, vitest, jest), so the matrix carries
 # the install and test commands rather than trying to unify them. What every
 # entry must produce is the same two files, relative to its directory:
 #
 #   junit.xml        - test results, the input Test Analytics ingests
 #   coverage/*.info  - lcov, uploaded when the runner can produce it
 #
-# Adding a package here means adding a `test:ci` script that writes those.
+# Adding a package or app here means adding a `test:ci` script that writes those.
 
 name: tests
 
@@ -17,12 +17,14 @@ on:
   pull_request:
     paths:
       - "packages/**"
+      - "apps/**"
       - ".github/workflows/tests.yml"
       - "codecov.yml"
   push:
     branches: [master]
     paths:
       - "packages/**"
+      - "apps/**"
       - ".github/workflows/tests.yml"
       - "codecov.yml"
 
@@ -81,6 +83,15 @@ jobs:
             dir: packages/verify-phone-sms
             runtime: node
             install: npm install --ignore-scripts --legacy-peer-deps
+            coverage: true
+
+          - name: cccp-vscode-ext
+            dir: apps/cccp-vscode-ext
+            runtime: bun
+            # --ignore-scripts: bun install walks the workspace root from an app
+            # directory and would otherwise run every workspace postinstall,
+            # including ones that need runtime env vars CI does not have.
+            install: bun install --ignore-scripts
             coverage: true
 
     steps:
