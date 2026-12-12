@@ -148,6 +148,7 @@
     "vscode:prepublish": "bun run package",
     "type-check": "tsc --noEmit -p ./ && cd webview-ui && bun run type-check",
     "test": "vitest run",
+    "test:ci": "vitest run --reporter=junit --outputFile=./junit.xml --coverage --coverage.reporter=lcov",
     "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {

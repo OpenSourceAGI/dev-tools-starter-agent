@@ -1,8 +1,8 @@
-# Codecov config for the packages wired up in .github/workflows/tests.yml.
+# Codecov config for the packages and apps wired up in .github/workflows/tests.yml.
 #
-# Only a few of the ~16 packages have suites today, so coverage numbers here
-# describe those packages, not the monorepo. The statuses are informational for
-# that reason — they annotate a pull request without ever blocking it. Test
+# Only some of the packages and apps have suites today, so coverage numbers here
+# describe those that upload, not the monorepo. The statuses are informational
+# for that reason — they annotate a pull request without ever blocking it. Test
 # Analytics (the failed-test comment and the flake dashboard) is the part meant
 # to be acted on.
 
@@ -22,8 +22,8 @@ coverage:
       default:
         informational: true
 
-# One flag per package, so a package that skips a run (its paths were untouched)
-# keeps its last known coverage instead of reading as a drop.
+# One flag per package/app, so a target that skips a run (its paths were
+# untouched) keeps its last known coverage instead of reading as a drop.
 flag_management:
   default_rules:
     carryforward: true
@@ -82,6 +82,18 @@ flag_management:
     - name: ask-ai-button
       paths:
         - packages/ask-ai-button/
+    - name: cccp-vscode-ext
+      paths:
+        - apps/cccp-vscode-ext/
+    - name: Cloud-Computer-Control-Panel
+      paths:
+        - apps/Cloud-Computer-Control-Panel/
+    - name: dev-tools-help-docs
+      paths:
+        - apps/dev-tools-help-docs/
+    - name: vscode-cloud
+      paths:
+        - apps/vscode-cloud/
 
 comment:
   layout: "header, diff, flags, files"
