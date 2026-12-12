@@ -32,12 +32,13 @@ describe("topPercent", () => {
 describe("formatBench", () => {
   const scores = table([[37967, 1], [30000, 66], [20512, 1], [10000, 932]]);
 
-  it("rounds the score to whole thousands and appends the Top percentile", () => {
-    expect(formatBench(37967, 1, scores)).toBe("38k #1 Top 1%");
-    expect(formatBench(20512, 68, scores)).toBe("21k #68 Top 7%");
+  it("prints only the Top percentile (no score or absolute rank)", () => {
+    expect(formatBench(37967, scores)).toBe("Top 1%");
+    expect(formatBench(20512, scores)).toBe("Top 7%");
   });
 
-  it("never prints a decimal in the score", () => {
-    expect(formatBench(19249, 91, scores)).not.toMatch(/\d\.\d/);
+  it("never prints a raw score or #rank", () => {
+    expect(formatBench(19249, scores)).toMatch(/^Top \d+%$/);
+    expect(formatBench(19249, scores)).not.toMatch(/k |#\d/);
   });
 });

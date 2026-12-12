@@ -46,9 +46,9 @@ const GROUPS: { title: string; fields: Field[] }[] = [
     title: "Hardware",
     fields: [
       { key: "cpu", emoji: "📈", label: "CPU" },
-      { key: "cpu_bench_info", emoji: "🏅", label: "CPU rank" },
+      { key: "cpu_bench_info", emoji: "🏅", label: "CPU top %" },
       { key: "gpu", emoji: "🎮", label: "GPU" },
-      { key: "gpu_bench_info", emoji: "🥇", label: "GPU rank" },
+      { key: "gpu_bench_info", emoji: "🥇", label: "GPU top %" },
       { key: "load_average", emoji: "📊", label: "Load" },
       { key: "temperature", emoji: "🌡️", label: "Temp" },
       { key: "battery", emoji: "🔋", label: "Battery" },
