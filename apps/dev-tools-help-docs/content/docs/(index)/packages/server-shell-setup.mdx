@@ -70,7 +70,7 @@ SETUP_PASSWORD='...' bash install-shell.sh --yes
 
 An existing root password is only replaced when `--root-password`/`--password` is given.
 
-**Interactive menu** — pick what to install:
+**Interactive arrow-key checklist** — ↑/↓ to move, Space to toggle (ON in yellow, OFF muted), Enter on **Confirm / Install** to run, Esc or `q` to cancel:
 ```bash
 wget -qO- https://tinyurl.com/shellsetup | bash
 ```
@@ -88,22 +88,22 @@ wget -qO- https://tinyurl.com/shellsetup | bash -s -- all
 wget -qO- https://tinyurl.com/shellsetup | bash -s -- starship,docker,node
 ```
 
-The `-s --` is what forwards arguments through the pipe to `bash`. Dropping it silently gives you the interactive menu instead.
+The `-s --` is what forwards arguments through the pipe to `bash`. Dropping it silently gives you the interactive checklist instead. The menu is pure bash + `tput` (no `dialog` / ncurses UI); it needs a real TTY.
 
 ### Install Modes
 
 | Invocation | Behavior |
 |------------|----------|
-| `\| bash` | Interactive numbered menu, re-prompts until a valid selection is given |
-| `\| bash -s -- all` | Everything, unattended |
+| `\| bash` | Interactive ↑/↓ checklist (Space toggles, Enter on Confirm runs) |
+| `\| bash -s -- all` | Recommended workstation set, unattended |
 | `\| bash -s -- fish,node,docker` | Only the named components, unattended |
-| `\| bash -s -- sudo` | Passwordless sudo only (CLI-only, not in the menu) |
+| `\| bash -s -- sudo` | Passwordless sudo only (also available as a checklist row) |
 
-Valid CLI component names: `fish`, `nushell`, `nvim`, `helix`, `yazi`, `node`, `bun`, `pacstall`, `docker`, `starship`, `systeminfo`, `code`, `sudo`. An unrecognized name exits with an error and lists the valid ones.
+Valid CLI component names: `fish`, `nushell`, `nvim`, `helix`, `yazi`, `node`, `bun`, `pacstall`, `docker`, `starship`, `systeminfo`, `code`, `sudo`, `ssh`. An unrecognized name exits with an error.
 
-Two things to know about `all`:
-- The interactive menu's "Install Everything" includes `code` (code-server); the CLI `all` argument does not. Pass `code` explicitly if you want it unattended.
-- Neither form of `all` includes `sudo` — passwordless sudo is always opt-in.
+Two things to know about `all` / the checklist defaults:
+- Both start from the same recommended set (`fish`, `nushell`, `nvim`, `helix`, `yazi`, `node`, `bun`, `pacstall`, `starship`, `systeminfo`). Docker, code-server, passwordless sudo, and SSH password auth stay off until you toggle or pass them explicitly.
+- Passwordless sudo and SSH password auth are always opt-in.
 
 Base dependencies (`git`, `wget`, `curl`, `fzf`, `ripgrep`, `python3`, `python3-pip`, `unzip`, `util-linux`) are installed on every run regardless of which components you select, because the fish functions depend on `fzf` and `ripgrep`.
 
