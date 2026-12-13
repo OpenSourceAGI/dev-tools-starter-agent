@@ -18,7 +18,7 @@
 #   less install-shell.sh
 #   bash install-shell.sh --components fish,node,nvim --yes
 #
-#   # Interactive menu:
+#   # Interactive ↑/↓ checklist (Space toggles, Enter confirms):
 #   bash install-shell.sh
 #
 #   # Noninteractive:
@@ -42,6 +42,7 @@
 #   - Before installing anything, the script checks whether root has a
 #     password. If not, it prompts for one on a terminal, or in unattended runs
 #     sets it to the user password given with --user-password/--password.
+#   - The interactive picker is pure bash + tput (no dialog/whiptail).
 #   - No separate scripts are required; all functionality lives in this file.
 #
 # License: MIT
@@ -89,6 +90,7 @@ if [[ -t 1 ]]; then
   YELLOW='\033[1;33m'
   RED='\033[0;31m'
   BOLD='\033[1m'
+  DIM='\033[2m'
   NC='\033[0m'
 else
   GREEN=''
@@ -96,6 +98,7 @@ else
   YELLOW=''
   RED=''
   BOLD=''
+  DIM=''
   NC=''
 fi
 
@@ -1417,26 +1420,213 @@ Examples:
 EOF
 }
 
-show_menu() {
-  cat <<'EOF'
-Select components to install (comma-separated numbers, component names, or all):
-  1)  Install common developer environment
-  2)  Fish Shell
-  3)  Neovim (optionally NvChad)
-  4)  Helix
-  5)  Node.js via Volta
-  6)  Bun
-  7)  Pacstall (Debian/Ubuntu only)
-  8)  Docker rootless mode (Linux/systemd only)
-  9)  Starship prompt
-  10) System info command
-  11) Nushell
-  12) code-server
-  13) Enable passwordless sudo (advanced/security-sensitive)
-  14) Enable SSH password authentication (advanced/security-sensitive)
-  15) Yazi terminal file manager
+# Interactive checklist rows. Defaults match `select_all_components` (recommended
+# workstation set ON; docker/code/sudo/ssh stay opt-in).
+MENU_IDS=(
+  fish nushell nvim helix yazi node bun pacstall starship systeminfo
+  docker code sudo ssh
+)
+MENU_LABELS=(
+  "Fish Shell"
+  "Nushell"
+  "Neovim (optionally NvChad)"
+  "Helix"
+  "Yazi terminal file manager"
+  "Node.js via Volta"
+  "Bun"
+  "Pacstall (Debian/Ubuntu only)"
+  "Starship prompt"
+  "System info command"
+  "Docker rootless mode (Linux/systemd only)"
+  "code-server"
+  "Enable passwordless sudo (advanced/security-sensitive)"
+  "Enable SSH password authentication (advanced/security-sensitive)"
+)
+MENU_DEFAULTS=(1 1 1 1 1 1 1 1 1 1 0 0 0 0)
 
-EOF
+# Fill MENU_SELECTED with the recommended ON/OFF defaults (testable helper).
+menu_reset_defaults() {
+  MENU_SELECTED=("${MENU_DEFAULTS[@]}")
+}
+
+# Toggle one checklist row by 0-based index. No-op for out-of-range indexes.
+menu_toggle_at() {
+  local index=$1
+  (( index >= 0 && index < ${#MENU_IDS[@]} )) || return 0
+  if (( MENU_SELECTED[index] )); then
+    MENU_SELECTED[index]=0
+  else
+    MENU_SELECTED[index]=1
+  fi
+}
+
+# Copy currently ON checklist rows into COMPONENTS.
+menu_apply_selection() {
+  COMPONENTS=()
+  local i
+  for i in "${!MENU_IDS[@]}"; do
+    if (( MENU_SELECTED[i] )); then
+      add_component "${MENU_IDS[i]}"
+    fi
+  done
+  ((${#COMPONENTS[@]})) || die "No components were selected."
+}
+
+# Saved stty state while the arrow menu owns the terminal.
+MENU_STTY=""
+MENU_ACTIVE=0
+
+menu_cleanup() {
+  if (( MENU_ACTIVE )); then
+    MENU_ACTIVE=0
+    if [[ -n "$MENU_STTY" ]]; then
+      stty "$MENU_STTY" </dev/tty 2>/dev/null || true
+    fi
+    tput cnorm </dev/tty 2>/dev/null || true
+  fi
+}
+
+# Read one keypress from the TTY into MENU_KEY. Arrow keys arrive as ESC [ A/B/C/D.
+# Stored in a global so Enter ($'\n') is not stripped by command substitution.
+# -d '' makes newline a normal byte; otherwise read treats Enter as the delimiter
+# and returns an empty string.
+MENU_KEY=""
+menu_read_key() {
+  local key rest
+  MENU_KEY=""
+  # First byte; when it is ESC, read the two-byte CSI suffix.
+  IFS= read -r -s -n1 -d '' key </dev/tty || return 1
+  if [[ "$key" == $'\x1b' ]]; then
+    # Short timeout so a bare Esc cancels instead of blocking for CSI.
+    IFS= read -r -s -n2 -d '' -t 0.1 rest </dev/tty || true
+    MENU_KEY="${key}${rest}"
+  else
+    MENU_KEY=$key
+  fi
+}
+
+# Print the checklist. When redrawing, move up and clear so the menu stays put.
+menu_draw() {
+  local cursor=$1
+  local redraw=${2:-0}
+  local count=${#MENU_IDS[@]}
+  # Header + hint + blank + rows + blank + confirm + footer = count + 6 lines.
+  local total_lines=$((count + 6))
+  local i marker state_label color
+
+  if (( redraw )); then
+    tput cuu "$total_lines" </dev/tty 2>/dev/null || true
+    tput ed </dev/tty 2>/dev/null || true
+  fi
+
+  printf '%bSelect components to install%b\n' "$BOLD" "$NC"
+  printf '%b↑/↓ move · Space toggle · Enter confirms on Confirm · Esc/q cancel%b\n\n' "$DIM" "$NC"
+
+  for i in "${!MENU_IDS[@]}"; do
+    if (( i == cursor )); then
+      marker='>'
+    else
+      marker=' '
+    fi
+    if (( MENU_SELECTED[i] )); then
+      state_label='ON '
+      color=$YELLOW
+    else
+      state_label='OFF'
+      color=$DIM
+    fi
+    printf '%s %b[%s]%b %b%s%b\n' "$marker" "$color" "$state_label" "$NC" "$color" "${MENU_LABELS[i]}" "$NC"
+  done
+
+  printf '\n'
+  if (( cursor == count )); then
+    marker='>'
+  else
+    marker=' '
+  fi
+  printf '%s %b[ Confirm / Install ]%b\n' "$marker" "$BOLD" "$NC"
+  printf '%bSpace toggles the highlighted row. Enter on Confirm runs the install.%b\n' "$DIM" "$NC"
+}
+
+choose_interactively() {
+  INTERACTIVE=1
+  has_tty || die "Interactive menu needs a terminal. Pass --components LIST (and --yes for unattended runs)."
+
+  menu_reset_defaults
+
+  local count=${#MENU_IDS[@]}
+  local cursor=0
+  local first_draw=1
+
+  MENU_STTY=$(stty -g </dev/tty)
+  MENU_ACTIVE=1
+  trap 'menu_cleanup' EXIT INT TERM
+
+  tput civis </dev/tty 2>/dev/null || true
+  stty -echo -icanon </dev/tty 2>/dev/null || true
+
+  while true; do
+    if (( first_draw )); then
+      menu_draw "$cursor" 0
+      first_draw=0
+    else
+      menu_draw "$cursor" 1
+    fi
+
+    if ! menu_read_key; then
+      MENU_KEY=q
+    fi
+
+    case "$MENU_KEY" in
+      $'\x1b[A'|$'\x1b[D'|k|K)
+        # Up / Left
+        if (( cursor == 0 )); then
+          cursor=$count
+        else
+          cursor=$((cursor - 1))
+        fi
+        ;;
+      $'\x1b[B'|$'\x1b[C'|j|J)
+        # Down / Right
+        if (( cursor == count )); then
+          cursor=0
+        else
+          cursor=$((cursor + 1))
+        fi
+        ;;
+      ' '|$'\t')
+        if (( cursor < count )); then
+          menu_toggle_at "$cursor"
+        fi
+        ;;
+      $'\n'|$'\r')
+        # Enter: toggle a component row, or confirm from the Confirm row.
+        if (( cursor < count )); then
+          menu_toggle_at "$cursor"
+        else
+          menu_cleanup
+          trap - EXIT INT TERM
+          trap 'on_error "$LINENO" "$BASH_COMMAND"' ERR
+          menu_apply_selection
+          return 0
+        fi
+        ;;
+      q|Q|$'\x1b'*)
+        # q, bare Esc, or any unrecognized escape sequence cancels.
+        menu_cleanup
+        trap - EXIT INT TERM
+        trap 'on_error "$LINENO" "$BASH_COMMAND"' ERR
+        die "Interactive selection cancelled."
+        ;;
+      # Digit fallback: jump to that 1-based component row (1-9 only).
+      [1-9])
+        local jump=$((MENU_KEY - 1))
+        if (( jump < count )); then
+          cursor=$jump
+        fi
+        ;;
+    esac
+  done
 }
 
 add_component() {
@@ -1551,14 +1741,6 @@ parse_args() {
   done
 }
 
-choose_interactively() {
-  INTERACTIVE=1
-  show_menu
-  local choice
-  read -r -p "Enter your choice(s) [all]: " choice
-  parse_component_list "$choice"
-}
-
 # -----------------------------------------------------------------------------
 # Verification and orchestration
 # -----------------------------------------------------------------------------
@@ -1600,7 +1782,10 @@ install_components() {
 
   header "Developer Environment Setup"
   log "Platform: ${PLATFORM} (${PACKAGE_MANAGER})"
-  log "Selected components: ${COMPONENTS[*]}"
+  # IFS is newline/tab for safe splitting elsewhere; join component names with spaces for the log line.
+  local selected_list
+  selected_list=$(IFS=' '; printf '%s' "${COMPONENTS[*]}")
+  log "Selected components: ${selected_list}"
   (( DRY_RUN )) && warn "DRY RUN: no package, configuration, or system changes will be made."
 
   # Base dependencies are intentionally installed once, before components.
@@ -1681,4 +1866,7 @@ main() {
   install_components
 }
 
-main "$@"
+# Allow tests to `source` this file without running the installer.
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  main "$@"
+fi

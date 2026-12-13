@@ -23,12 +23,12 @@ bash install-shell.sh --root-password '...' --user-password '...' --yes    # sep
 Then pick an install mode:
 
 ```bash
-wget -qO- tinyurl.com/shellsetup | bash                                   # interactive menu
-wget -qO- tinyurl.com/shellsetup | bash -s -- all                         # everything, unattended
+wget -qO- tinyurl.com/shellsetup | bash                                   # interactive ↑/↓ checklist
+wget -qO- tinyurl.com/shellsetup | bash -s -- all                         # recommended set, unattended
 wget -qO- tinyurl.com/shellsetup | bash -s -- starship,docker,node        # specific components
 ```
 
-The `-s --` is what forwards arguments through the pipe to bash — dropping it silently gives you the interactive menu instead.
+The `-s --` is what forwards arguments through the pipe to bash — dropping it silently gives you the interactive checklist instead (↑/↓ move, Space toggle, Enter on Confirm, Esc/`q` cancel; pure bash + `tput`, needs a TTY).
 
 ## Components
 
@@ -64,8 +64,8 @@ The `-s --` is what forwards arguments through the pipe to bash — dropping it 
 
 | Symptom | Cause → fix |
 | --- | --- |
-| Arguments ignored, menu appears anyway | You piped without `-s --`. Use `bash -s -- all`. |
-| Menu appears but you're in CI | The interactive path needs a TTY. Always pass an explicit component list or `all` in automation. |
+| Arguments ignored, checklist appears anyway | You piped without `-s --`. Use `bash -s -- all`. |
+| Checklist appears but you're in CI | The interactive path needs a TTY. Always pass an explicit component list or `all` in automation. |
 | `sudo: no password` / repeated prompts | Pass `SETUP_PASSWORD` / `--password` so the installer sets them first (above). The `sudo` component enables passwordless sudo, but it can't run before you can `sudo` at all. |
 | Fish installed but the shell didn't change | The default shell change needs `chsh -s $(which fish)` and a new login session; in containers there's often no login shell at all — invoke `fish` from your entrypoint. |
 | Docker installed but `docker ps` fails | Rootless Docker needs its user daemon running and the socket env var set — log out and back in, then check `systemctl --user status docker`. In containers without systemd, rootless mode won't come up. |
