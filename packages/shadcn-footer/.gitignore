@@ -1,0 +1,4 @@
+storybook-static
+*.log
+node_modules
+coverage
