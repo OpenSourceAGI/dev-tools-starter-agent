@@ -1,0 +1,130 @@
+{
+  "variant": "large-01",
+  "theme": "default",
+  "brand": {
+    "name": "Acme",
+    "href": "/",
+    "tagline": "Design amazing digital experiences that create more happy in the world."
+  },
+  "sections": [
+    {
+      "title": "Product",
+      "links": [
+        { "label": "Overview", "href": "/overview" },
+        { "label": "Features", "href": "/features" },
+        { "label": "Solutions", "href": "/solutions", "badge": "New" },
+        { "label": "Tutorials", "href": "/tutorials" },
+        { "label": "Pricing", "href": "/pricing" },
+        { "label": "Releases", "href": "/releases" }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        { "label": "About us", "href": "/about" },
+        { "label": "Careers", "href": "/careers" },
+        { "label": "Press", "href": "/press" },
+        { "label": "News", "href": "/news" },
+        { "label": "Media kit", "href": "/media-kit" },
+        { "label": "Contact", "href": "/contact" }
+      ]
+    },
+    {
+      "title": "Resources",
+      "links": [
+        { "label": "Blog", "href": "/blog" },
+        { "label": "Newsletter", "href": "/newsletter" },
+        { "label": "Events", "href": "/events" },
+        { "label": "Help centre", "href": "/help" },
+        { "label": "Tutorials", "href": "/tutorials" },
+        { "label": "Support", "href": "/support" }
+      ]
+    },
+    {
+      "title": "Use cases",
+      "links": [
+        { "label": "Startups", "href": "/use-cases/startups" },
+        { "label": "Enterprise", "href": "/use-cases/enterprise" },
+        { "label": "Government", "href": "/use-cases/government" },
+        { "label": "SaaS", "href": "/use-cases/saas" },
+        { "label": "Marketplaces", "href": "/use-cases/marketplaces" },
+        { "label": "Ecommerce", "href": "/use-cases/ecommerce" }
+      ]
+    },
+    {
+      "title": "Social",
+      "links": [
+        { "label": "X", "href": "https://x.com" },
+        { "label": "LinkedIn", "href": "https://linkedin.com" },
+        { "label": "Facebook", "href": "https://facebook.com" },
+        { "label": "GitHub", "href": "https://github.com" },
+        { "label": "AngelList", "href": "https://angel.co" },
+        { "label": "Dribbble", "href": "https://dribbble.com" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Terms", "href": "/terms" },
+        { "label": "Privacy", "href": "/privacy" },
+        { "label": "Cookies", "href": "/cookies" },
+        { "label": "Licenses", "href": "/licenses" },
+        { "label": "Settings", "href": "/settings" },
+        { "label": "Contact", "href": "/contact" }
+      ]
+    }
+  ],
+  "navLinks": [
+    { "label": "Overview", "href": "/overview" },
+    { "label": "Features", "href": "/features" },
+    { "label": "Pricing", "href": "/pricing" },
+    { "label": "Careers", "href": "/careers" },
+    { "label": "Help", "href": "/help" },
+    { "label": "Privacy", "href": "/privacy" }
+  ],
+  "social": [
+    { "network": "x", "href": "https://x.com/acme" },
+    { "network": "linkedin", "href": "https://linkedin.com/company/acme" },
+    { "network": "facebook", "href": "https://facebook.com/acme" },
+    { "network": "github", "href": "https://github.com/acme" }
+  ],
+  "newsletter": {
+    "enabled": true,
+    "heading": "Join our newsletter",
+    "description": "We'll send you a nice letter once per week. No spam.",
+    "placeholder": "Enter your email",
+    "buttonLabel": "Subscribe"
+  },
+  "legal": {
+    "copyright": "© 2026 Acme Inc. All rights reserved.",
+    "links": [
+      { "label": "Terms", "href": "/terms" },
+      { "label": "Privacy", "href": "/privacy" },
+      { "label": "Cookies", "href": "/cookies" }
+    ]
+  },
+  "cta": {
+    "enabled": true,
+    "heading": "Start your 30-day free trial",
+    "description": "Join over 4,000+ startups already growing with Acme.",
+    "primaryLabel": "Get started",
+    "primaryHref": "/signup",
+    "secondaryLabel": "Learn more",
+    "secondaryHref": "/demo"
+  },
+  "appBadges": [
+    { "store": "apple", "href": "https://apps.apple.com", "label": "App Store" },
+    { "store": "google", "href": "https://play.google.com", "label": "Google Play" }
+  ],
+  "socialProof": {
+    "enabled": true,
+    "badge": "Best Design Tool",
+    "caption": "2,000+ reviews",
+    "logos": [
+      { "name": "Kintsugi" },
+      { "name": "Refractional" },
+      { "name": "Leapyear" },
+      { "name": "ContrastAI" }
+    ]
+  }
+}
