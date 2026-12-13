@@ -1,0 +1,149 @@
+---
+title: 'news-blog'
+description: 'Reusable React news/blog package with public pages and an Untitled UI-styled admin panel'
+icon: Package
+---
+
+{/* Generated from packages/news-blog/README.md by scripts/sync-readme-docs.ts. Edit the README, then run `bun run docs:sync`. */}
+
+Reusable React package for a public blog and an Untitled UI–styled admin panel.
+
+Semantic class/token names (`bg-primary`, `text-primary` / `secondary` / `tertiary` / `quaternary`, `border-secondary`, `brand-solid`, `light-mode` / `dark-mode`, rounded-xl cards with `ring-secondary`) follow Untitled UI *patterns*. This package does **not** include or claim ownership of Untitled UI proprietary assets or SVGs.
+
+## Install
+
+```bash
+npm install news-blog
+# peer: react, react-dom
+```
+
+```tsx
+import {
+  NewsBlogProvider,
+  BlogIndex,
+  BlogPostPage,
+  AdminApp,
+  LocalStorageStorage,
+  PasswordAuthAdapter,
+} from "news-blog";
+import "news-blog/styles.css";
+```
+
+## Demo (this repo)
+
+```bash
+cd packages/news-blog
+bun install   # or npm install
+bun run dev   # http://localhost:5174
+```
+
+Hash routes in the demo:
+
+| Route | Purpose |
+| --- | --- |
+| `#/` | Public blog index (search, categories, tags) |
+| `#/posts/:slug` | Post detail + related posts |
+| `#/admin` | Admin login + posts CRUD |
+
+Demo admin password: **`admin`** (override with `VITE_NEWS_BLOG_ADMIN_PASSWORD` / `NEWS_BLOG_ADMIN_PASSWORD`).
+
+## Wire into your app
+
+```tsx
+<NewsBlogProvider
+  storage={new LocalStorageStorage()}
+  auth={new PasswordAuthAdapter({ password: process.env.NEWS_BLOG_ADMIN_PASSWORD })}
+  config={{ siteName: "My Site", adminTitle: "Blog Admin" }}
+>
+  {/* Public */}
+  <BlogIndex getPostHref={(slug) => `/blog/${slug}`} />
+  <BlogPostPage slug={slug} getPostHref={(s) => `/blog/${s}`} getIndexHref={() => "/blog"} />
+
+  {/* Admin — mount behind your own route guard if desired */}
+  <AdminApp />
+</NewsBlogProvider>
+```
+
+Suggested routes:
+
+- `/blog` → `BlogIndex`
+- `/blog/:slug` → `BlogPostPage`
+- `/admin/blog` → `AdminApp`
+
+## Theming (CSS variables)
+
+Import `news-blog/styles.css`. Toggle theme with classes on the provider root (already applied by `NewsBlogProvider`):
+
+- `.light-mode` / `.dark-mode`
+
+Override tokens on `.news-blog`:
+
+```css
+.news-blog {
+  --nb-bg-brand-solid: #2563eb;
+  --nb-bg-brand-solid-hover: #1d4ed8;
+  --nb-text-brand-secondary: #1d4ed8;
+}
+```
+
+Key utilities: `bg-primary`, `bg-brand-solid`, `text-primary`, `text-secondary`, `text-tertiary`, `text-quaternary`, `border-secondary`, `ring-secondary`, `shadow-xs-skeuomorphic`, `rounded-xl`, `display-sm`.
+
+Admin chrome: fixed left sidebar (`nb-sidebar`, ~`w-62`) + sticky header with breadcrumbs.
+
+## Storage adapters
+
+Implement `BlogStorage` or use the built-ins:
+
+| Adapter | Use when |
+| --- | --- |
+| `MemoryStorage` | Tests / ephemeral demos |
+| `LocalStorageStorage` | Browser demos (JSON in `localStorage`) |
+
+```ts
+import type { BlogStorage } from "news-blog";
+import { MemoryStorage } from "news-blog";
+
+// Example: file/JSON backend — wrap MemoryStorage and hydrate/persist yourself
+class FileJsonStorage implements BlogStorage {
+  private memory = new MemoryStorage(/* load JSON */);
+  // delegate methods… then write JSON after mutations
+}
+```
+
+Pass your adapter to `NewsBlogProvider` via `storage={…}`.
+
+## Auth adapters
+
+Implement `AuthAdapter` (`getSession`, `login`, `logout`) or use `PasswordAuthAdapter` for demos.
+
+## Publish to npm later
+
+From `packages/news-blog`:
+
+```bash
+bun run typecheck
+bun run test
+bun run build
+npm publish --access public
+# optional: bunpm / yarn npm publish
+```
+
+Ensure `files` includes `dist`, version is bumped, and you are logged into npm (`npm login`). The package name is `news-blog`.
+
+## Scripts
+
+| Script | Description |
+| --- | --- |
+| `dev` | Vite demo |
+| `build` | Library build → `dist/` + `styles.css` |
+| `build:demo` | Static demo site |
+| `typecheck` | `tsc --noEmit` |
+| `test` | Vitest |
+
+## License
+
+MIT
+
+---
+
+Source: [`packages/news-blog/README.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/news-blog/README.md)
