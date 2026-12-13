@@ -61,6 +61,96 @@ describe('install-shell.sh', () => {
     expect(status).toBe(1)
     expect(stderr).toContain('Unknown component: nope')
   })
+
+  it('keeps --components / --yes dry-run working without a TTY', () => {
+    const { status, output } = installer(['--components', 'fish,starship', '--dry-run', '--yes'], {
+      shadow: ROOT_SET,
+    })
+    expect(status).toBe(0)
+    expect(output).toContain('Selected components: fish starship')
+    expect(output).toContain('Fish shell')
+    expect(output).toContain('Starship')
+    expect(output).not.toContain('Select components to install')
+  })
+})
+
+describe('arrow-key checklist helpers', () => {
+  // Source the installer (BASH_SOURCE guard skips main) and exercise the
+  // pure state helpers. Full TTY redraw is covered manually / in e2e hosts.
+  function menuScript(body) {
+    return run(
+      'bash',
+      [
+        '-c',
+        `
+          set -euo pipefail
+          # Avoid the installer's ERR trap noisy-exiting this harness.
+          source ${JSON.stringify(SCRIPT)}
+          trap - ERR
+          ${body}
+        `,
+      ],
+      { encoding: 'utf8', env: { PATH: process.env.PATH, HOME: home, TERM: 'dumb' } },
+    )
+  }
+
+  it('defaults match the recommended "all" set', () => {
+    const { status, stdout } = menuScript(`
+      menu_reset_defaults
+      menu_apply_selection
+      # Installer sets IFS without space; join explicitly for a stable assertion.
+      (IFS=' '; printf '%s\\n' "\${COMPONENTS[*]}")
+    `)
+    expect(status).toBe(0)
+    expect(stdout.trim()).toBe('fish nushell nvim helix yazi node bun pacstall starship systeminfo')
+  })
+
+  it('toggles a row off and on', () => {
+    const { status, stdout } = menuScript(`
+      menu_reset_defaults
+      # fish is index 0 and starts ON
+      menu_toggle_at 0
+      printf 'after-off:%s\\n' "\${MENU_SELECTED[0]}"
+      menu_toggle_at 0
+      printf 'after-on:%s\\n' "\${MENU_SELECTED[0]}"
+      # out-of-range is a no-op
+      menu_toggle_at 99
+      printf 'ok\\n'
+    `)
+    expect(status).toBe(0)
+    expect(stdout).toContain('after-off:0')
+    expect(stdout).toContain('after-on:1')
+    expect(stdout).toContain('ok')
+  })
+
+  it('can enable an opt-in row like docker', () => {
+    const { status, stdout } = menuScript(`
+      menu_reset_defaults
+      # docker is among the trailing opt-in rows; find and toggle it.
+      for i in "\${!MENU_IDS[@]}"; do
+        if [[ "\${MENU_IDS[i]}" == docker ]]; then
+          menu_toggle_at "\$i"
+          break
+        fi
+      done
+      menu_apply_selection
+      (IFS=' '; printf '%s\\n' "\${COMPONENTS[*]}")
+    `)
+    expect(status).toBe(0)
+    expect(stdout.trim().split(/\s+/)).toContain('docker')
+  })
+
+  it('refuses an empty selection', () => {
+    const { status, stderr } = menuScript(`
+      menu_reset_defaults
+      for i in "\${!MENU_SELECTED[@]}"; do
+        MENU_SELECTED[i]=0
+      done
+      menu_apply_selection
+    `)
+    expect(status).toBe(1)
+    expect(stderr).toContain('No components were selected')
+  })
 })
 
 describe.skipIf(process.platform !== 'linux')('passwords (dry run)', () => {
