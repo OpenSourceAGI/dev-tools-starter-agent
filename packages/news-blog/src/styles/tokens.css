@@ -259,6 +259,7 @@
 }
 
 .news-blog .nb-card {
+  box-sizing: border-box;
   background: var(--nb-bg-primary);
   border-radius: 0.75rem;
   box-shadow: 0 0 0 1px var(--nb-ring-secondary), var(--nb-shadow-xs);
@@ -316,6 +317,8 @@
 .news-blog .nb-textarea,
 .news-blog .nb-select {
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   border: 1px solid var(--nb-border-primary);
   background: var(--nb-bg-primary);
   color: var(--nb-text-primary);
@@ -349,6 +352,7 @@
 
 .news-blog .nb-field {
   margin-bottom: 1rem;
+  min-width: 0;
 }
 
 .news-blog .nb-grid {
@@ -576,6 +580,18 @@
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.5rem;
+}
+
+.news-blog .nb-toolbar .nb-actions {
+  flex: 1 1 16rem;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.news-blog .nb-toolbar .nb-search {
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 20rem;
 }
 
 .news-blog .nb-empty {

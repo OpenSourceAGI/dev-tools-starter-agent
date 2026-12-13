@@ -72,54 +72,50 @@ function DemoApp() {
         adminPassword: "admin",
       }}
     >
-      <div
-        style={{
-          position: "fixed",
-          right: 16,
-          bottom: 16,
-          zIndex: 50,
-          display: "flex",
-          gap: 8,
-        }}
-      >
-        <a
-          href="#/"
-          className="nb-btn nb-btn-secondary"
-          style={{ textDecoration: "none" }}
-          onClick={(e) => {
-            e.preventDefault();
-            navigate("#/");
+      {route.name !== "admin" ? (
+        <div
+          style={{
+            position: "fixed",
+            right: 16,
+            bottom: 16,
+            zIndex: 50,
+            display: "flex",
+            gap: 8,
+            pointerEvents: "none",
           }}
         >
-          Blog
-        </a>
-        <a
-          href="#/admin"
-          className="nb-btn nb-btn-primary"
-          style={{ textDecoration: "none" }}
-          onClick={(e) => {
-            e.preventDefault();
-            navigate("#/admin");
-          }}
-        >
-          Admin
-        </a>
-      </div>
+          <a
+            href="#/admin"
+            className="nb-btn nb-btn-primary"
+            style={{ textDecoration: "none", pointerEvents: "auto" }}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("#/admin");
+            }}
+          >
+            Admin
+          </a>
+        </div>
+      ) : null}
 
       {route.name === "admin" ? (
         <AdminApp onOpenPublic={() => navigate("#/")} />
       ) : route.name === "post" ? (
-        <BlogPostPage
-          slug={route.slug}
-          onNavigate={navigate}
-          getPostHref={(slug) => `#/posts/${slug}`}
-          getIndexHref={() => "#/"}
-        />
+        <div style={{ paddingBottom: 72 }}>
+          <BlogPostPage
+            slug={route.slug}
+            onNavigate={navigate}
+            getPostHref={(slug) => `#/posts/${slug}`}
+            getIndexHref={() => "#/"}
+          />
+        </div>
       ) : (
-        <BlogIndex
-          onNavigate={navigate}
-          getPostHref={(slug) => `#/posts/${slug}`}
-        />
+        <div style={{ paddingBottom: 72 }}>
+          <BlogIndex
+            onNavigate={navigate}
+            getPostHref={(slug) => `#/posts/${slug}`}
+          />
+        </div>
       )}
     </NewsBlogProvider>
   );

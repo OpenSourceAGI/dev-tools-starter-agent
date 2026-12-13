@@ -129,7 +129,13 @@ export function PostEditor({ postId, onDone, onCancel }: PostEditorProps) {
         <Input value={excerpt} onChange={(e) => setExcerpt(e.target.value)} />
       </Field>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(12rem, 1fr))",
+          gap: "1rem",
+        }}
+      >
         <Field label="Content format">
           <Select
             value={contentFormat}
@@ -175,7 +181,13 @@ export function PostEditor({ postId, onDone, onCancel }: PostEditorProps) {
         />
       </Field>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(12rem, 1fr))",
+          gap: "1rem",
+        }}
+      >
         <Field label="Categories" hint="Comma-separated">
           <Input value={categories} onChange={(e) => setCategories(e.target.value)} />
         </Field>
