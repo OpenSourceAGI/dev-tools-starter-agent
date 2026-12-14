@@ -55,6 +55,11 @@ Download badges show total npm downloads and downloads over the rolling last mon
 
 ### 🛠️ Project Scaffolding & Repository Automation
 
+[agent-progress-reporter](packages/agent-progress-reporter/) — Weekly work report from commits and merged PRs, published to GitHub Issues, Linear (Document + Project Update), and/or Plane (Project Page + Work Item) via a drop-in GitHub Action.  
+[![Total npm downloads](https://img.shields.io/npm/dt/agent-progress-reporter.svg?label=total%20downloads)](https://www.npmjs.com/package/agent-progress-reporter)
+[![Monthly npm downloads](https://img.shields.io/npm/dm/agent-progress-reporter.svg?label=downloads%2Fmonth)](https://www.npmjs.com/package/agent-progress-reporter)  
+`npx agent-progress-reporter` · copy `.github/workflows/weekly-report.yml`
+
 [create-starter-app](packages/create-starter-app/) — Interactive CLI for scaffolding applications from curated templates. Prompts for framework, authentication provider, database, and UI library, then downloads and configures the selected template.  
 [![Total npm downloads](https://img.shields.io/npm/dt/create-starter-app.svg?label=total%20downloads)](https://www.npmjs.com/package/create-starter-app)
 [![Monthly npm downloads](https://img.shields.io/npm/dm/create-starter-app.svg?label=downloads%2Fmonth)](https://www.npmjs.com/package/create-starter-app)  

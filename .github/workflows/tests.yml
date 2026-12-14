@@ -61,6 +61,12 @@ jobs:
             install: bun install --ignore-scripts
             coverage: true
 
+          - name: agent-progress-reporter
+            dir: packages/agent-progress-reporter
+            runtime: bun
+            install: bun install --ignore-scripts
+            coverage: true
+
           - name: about-system
             dir: packages/about-system
             runtime: node

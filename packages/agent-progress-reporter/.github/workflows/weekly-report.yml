@@ -1,0 +1,75 @@
+name: Weekly Work Report
+
+on:
+  schedule:
+    - cron: "0 16 * * 1" # Mondays 16:00 UTC (8:00 AM PST)
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Days to look back"
+        default: "7"
+      author:
+        description: "Limit to one GitHub username (optional)"
+        required: false
+      targets:
+        description: "Comma list: github,linear,plane (overrides REPORT_TARGETS variable)"
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+
+env:
+  TARGETS: ${{ github.event.inputs.targets || vars.REPORT_TARGETS || 'github' }}
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install agent-progress-reporter
+        run: npm install --no-save agent-progress-reporter
+
+      - name: Generate and publish report
+        run: npx agent-progress-reporter
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_DAYS: ${{ github.event.inputs.days || '7' }}
+          REPORT_AUTHOR: ${{ github.event.inputs.author || '' }}
+          REPORT_TARGETS: ${{ env.TARGETS }}
+          # Linear
+          LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+          LINEAR_PROJECT_ID: ${{ vars.LINEAR_PROJECT_ID }}
+          # Plane
+          PLANE_API_KEY: ${{ secrets.PLANE_API_KEY }}
+          PLANE_WORKSPACE_SLUG: ${{ vars.PLANE_WORKSPACE_SLUG }}
+          PLANE_PROJECT_ID: ${{ vars.PLANE_PROJECT_ID }}
+          PLANE_BASE_URL: ${{ vars.PLANE_BASE_URL }}
+
+      - name: Publish job summary
+        if: always()
+        run: test -f report.md && cat report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weekly-report
+          path: |
+            report.html
+            report.md
+            summary.md
+
+      - name: Open GitHub issue
+        if: contains(env.TARGETS, 'github')
+        run: |
+          gh issue create \
+            --title "Weekly Work Report - $(date -u +%F)" \
+            --body-file report.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

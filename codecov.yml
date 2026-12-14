@@ -28,6 +28,9 @@ flag_management:
   default_rules:
     carryforward: true
   individual_flags:
+    - name: agent-progress-reporter
+      paths:
+        - packages/agent-progress-reporter/
     - name: about-system
       paths:
         - packages/about-system/
