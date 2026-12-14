@@ -25,6 +25,7 @@
     "verify-phone-sms",
     "web2mobile-wrapper",
     "---Other---",
+    "agent-progress-reporter",
     "export-svg-typescript",
     "news-blog",
     "shadcn-footer",
