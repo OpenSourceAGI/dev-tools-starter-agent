@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { OutboundMessage, ProxyResponse } from "../webview-ui/src/protocol";
 
@@ -7,9 +6,95 @@ import type { OutboundMessage, ProxyResponse } from "../webview-ui/src/protocol"
  * components be reused unchanged: they keep calling `fetch("/api/...")` as if
  * they were served by Next.js, and this turns each call into a request the
  * extension host performs.
+ *
+ * These tests used to need a browser-like Vitest environment. In the monorepo
+ * CI install, that optional peer often fails to resolve in the worker, so the
+ * bridge file never starts, junit only records the other 23 tests, and
+ * `test:ci` exits 1 with no failure text when only the junit reporter is on.
+ * A tiny in-process DOM stand-in keeps the suite on the default node pool.
  */
 
+class FakeAnchor {
+  constructor(
+    private readonly doc: FakeDocument,
+    readonly hrefAttr: string,
+  ) {}
+
+  getAttribute(name: string): string | null {
+    return name === "href" ? this.hrefAttr : null;
+  }
+
+  get href(): string {
+    if (this.hrefAttr.startsWith("#")) return this.hrefAttr;
+    return this.hrefAttr;
+  }
+
+  closest(selector: string): FakeAnchor | null {
+    return selector === "a[href]" ? this : null;
+  }
+
+  click(): void {
+    this.doc.dispatchClick(this);
+  }
+}
+
+class FakeDocument {
+  body = { innerHTML: "" };
+  private clickListeners: Array<(event: { target: FakeAnchor | null; preventDefault(): void }) => void> = [];
+
+  getElementById(id: string): { textContent: string | null } | null {
+    const match = this.body.innerHTML.match(
+      new RegExp(`<script[^>]*\\bid=["']${id}["'][^>]*>([\\s\\S]*?)</script>`, "i"),
+    );
+    if (!match) return null;
+    return { textContent: match[1] ?? null };
+  }
+
+  querySelector(selector: string): FakeAnchor | null {
+    if (selector !== "a") return null;
+    const match = this.body.innerHTML.match(/<a\s+href=["']([^"']*)["'][^>]*>/i);
+    if (!match) return null;
+    return new FakeAnchor(this, match[1] ?? "");
+  }
+
+  addEventListener(type: string, listener: (event: { target: FakeAnchor | null; preventDefault(): void }) => void): void {
+    if (type === "click") this.clickListeners.push(listener);
+  }
+
+  dispatchClick(anchor: FakeAnchor): void {
+    const event = {
+      target: anchor,
+      preventDefault() {},
+    };
+    for (const listener of this.clickListeners) listener(event);
+  }
+}
+
+/**
+ * Minimal window stand-in. `open` is backed by `globalThis.open` so the bridge's
+ * `globalThis.open = ...` assignment is what `window.open(...)` calls next —
+ * matching a browser realm where those are the same function.
+ */
+class FakeWindow extends EventTarget {
+  readonly document: FakeDocument;
+
+  constructor(document: FakeDocument) {
+    super();
+    this.document = document;
+  }
+
+  get open(): typeof globalThis.open {
+    return globalThis.open;
+  }
+
+  set open(value: typeof globalThis.open) {
+    globalThis.open = value;
+  }
+}
+
 const posted: OutboundMessage[] = [];
+let fakeWindow: FakeWindow;
+let fakeDocument: FakeDocument;
 
 /**
  * Waits for the patched `fetch` to post its request -- it reads the body
@@ -18,14 +103,14 @@ const posted: OutboundMessage[] = [];
 async function respond(response: Partial<ProxyResponse> = {}): Promise<void> {
   let request: OutboundMessage | undefined;
 
-  for (let attempt = 0; attempt < 20 && !request; attempt++) {
+  for (let attempt = 0; attempt < 50 && !request; attempt++) {
     request = posted.filter((message) => message.type === "apiRequest").at(-1);
-    if (!request) await Promise.resolve();
+    if (!request) await new Promise((resolve) => setTimeout(resolve, 0));
   }
 
   if (request?.type !== "apiRequest") throw new Error("no request was posted");
 
-  window.dispatchEvent(
+  fakeWindow.dispatchEvent(
     new MessageEvent("message", {
       data: {
         type: "apiResponse",
@@ -49,6 +134,11 @@ async function loadBridge() {
 
 beforeEach(() => {
   posted.length = 0;
+  fakeDocument = new FakeDocument();
+  fakeWindow = new FakeWindow(fakeDocument);
+
+  vi.stubGlobal("window", fakeWindow);
+  vi.stubGlobal("document", fakeDocument);
 });
 
 afterEach(() => {
