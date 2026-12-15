@@ -85,6 +85,9 @@ flag_management:
     - name: ask-ai-button
       paths:
         - packages/ask-ai-button/
+    - name: repo-badges
+      paths:
+        - packages/repo-badges/
     - name: cccp-vscode-ext
       paths:
         - apps/cccp-vscode-ext/
