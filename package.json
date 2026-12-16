@@ -34,5 +34,8 @@
     "turbo": "^2.10.12",
     "typescript": "^5.9.3",
     "vitest": "^4.1.0"
+  },
+  "overrides": {
+    "@babel/helpers": "7.29.19"
   }
 }
