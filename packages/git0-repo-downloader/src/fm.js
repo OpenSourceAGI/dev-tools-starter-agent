@@ -777,14 +777,18 @@ export class FileManager {
     } else {
       // Try to open file with system default application
       try {
-        const command = process.platform === 'win32' ? 'start' : 
-                       process.platform === 'darwin' ? 'open' : 'xdg-open';
-        execSync(`${command} "${selected.fullPath}"`, { stdio: 'ignore' });
+        this.openWithSystem(selected.fullPath);
       } catch (error) {
         console.log(`\x1b[31mCannot open file: ${selected.name}\x1b[0m`);
         await this.waitForKey();
       }
     }
+  }
+
+  openWithSystem(filePath) {
+    const command = process.platform === 'win32' ? 'start' :
+                   process.platform === 'darwin' ? 'open' : 'xdg-open';
+    execSync(`${command} "${filePath}"`, { stdio: 'ignore' });
   }
 
   async goUp() {
