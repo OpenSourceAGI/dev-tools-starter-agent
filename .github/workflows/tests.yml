@@ -18,6 +18,9 @@ on:
     paths:
       - "packages/**"
       - "apps/**"
+      # Root package.json carries workspace overrides (e.g. pinned transitive
+      # deps). Omitting it skipped CI after install-only fixes landed on master.
+      - "package.json"
       - ".github/workflows/tests.yml"
       - "codecov.yml"
   push:
@@ -25,6 +28,7 @@ on:
     paths:
       - "packages/**"
       - "apps/**"
+      - "package.json"
       - ".github/workflows/tests.yml"
       - "codecov.yml"
 

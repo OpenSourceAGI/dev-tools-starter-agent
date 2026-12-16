@@ -99,6 +99,12 @@ beforeEach(async () => {
 
   makeTree();
   fm = await create();
+  // openSelected shells out via openWithSystem (xdg-open/open/start). With a
+  // display server that can hang on a missing path; stub it so the suite stays
+  // hermetic while still exercising the failure path under test.
+  fm.openWithSystem = () => {
+    throw new Error('open failed');
+  };
 });
 
 afterEach(() => {
