@@ -1,0 +1,57 @@
+{
+  "name": "create-mobile-wrapper",
+  "version": "1.0.0",
+  "main": "src/generate.js",
+  "bin": {
+    "create-mobile-wrapper": "bin/cli.js"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "mobile-app",
+    "webview",
+    "app-wrapper",
+    "ios",
+    "android",
+    "cli"
+  ],
+  "scripts": {
+    "start": "cd mobile-app && expo start",
+    "android": "cd mobile-app && expo start --android",
+    "ios": "cd mobile-app && expo start --ios",
+    "web": "cd mobile-app && expo start --web",
+    "generate": "node ./bin/cli.js",
+    "build:android": "cd mobile-app && eas build --platform android",
+    "build:ios": "cd mobile-app && eas build --platform ios",
+    "build:all": "cd mobile-app && eas build --platform all",
+    "build:production": "cd mobile-app && eas build --platform all --profile production",
+    "submit:android": "cd mobile-app && eas submit --platform android",
+    "submit:ios": "cd mobile-app && eas submit --platform ios",
+    "submit:all": "cd mobile-app && eas submit --platform all",
+    "test": "vitest run",
+    "test:ci": "vitest run --reporter=default --reporter=junit --outputFile=./junit.xml --coverage --coverage.reporter=lcov --coverage.reporter=text",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "expo": "~52.0.0",
+    "expo-status-bar": "~2.0.0",
+    "react": "18.3.1",
+    "react-native": "0.76.5",
+    "react-native-webview": "13.12.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@vitest/coverage-v8": "^4.1.0",
+    "eas-cli": "^14.2.0",
+    "sharp": "^0.33.5",
+    "vitest": "^4.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenSourceAGI/dev-tools-starter-agent.git",
+    "directory": "packages/desktop/web2mobile-wrapper"
+  },
+  "homepage": "https://github.com/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/desktop/web2mobile-wrapper",
+  "private": true
+}

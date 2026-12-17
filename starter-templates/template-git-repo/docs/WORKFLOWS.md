@@ -229,7 +229,7 @@ it fetches them into an empty workspace rather than paying for a full checkout.
 The workflows' logic lives here rather than in inline `node -e` heredocs, so it
 can be unit tested — these run in *your* CI with nobody watching, and a bug in
 one surfaces as a failed workflow rather than a failed test. They are covered by
-`packages/setup-git-repo/test/template-scripts.test.mjs` in the repo this
+`packages/ci/setup-git-repo/test/template-scripts.test.mjs` in the repo this
 template comes from.
 
 | Script | Called by | Does |

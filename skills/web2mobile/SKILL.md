@@ -1,11 +1,11 @@
 ---
 name: web2mobile
-description: Guide to web2mobile-wrapper (packages/web2mobile-wrapper), the generator that wraps a website in an Expo/React Native WebView app — the interactive CLI vs config.json, icon auto-detection and asset generation with Sharp, the generated mobile-app/ directory, and the EAS build and submit scripts. Use when working with web2mobile or troubleshooting it — a blank or refusing-to-load WebView, X-Frame-Options and HTTPS requirements, icon generation failures, EAS build or login errors, or app-store rejections of thin wrapper apps.
+description: Guide to web2mobile-wrapper (packages/desktop/web2mobile-wrapper), the generator that wraps a website in an Expo/React Native WebView app — the interactive CLI vs config.json, icon auto-detection and asset generation with Sharp, the generated mobile-app/ directory, and the EAS build and submit scripts. Use when working with web2mobile or troubleshooting it — a blank or refusing-to-load WebView, X-Frame-Options and HTTPS requirements, icon generation failures, EAS build or login errors, or app-store rejections of thin wrapper apps.
 ---
 
 # Working With web2mobile
 
-The generator in `packages/web2mobile-wrapper` (package name `create-mobile-wrapper`, bin `create-mobile-wrapper`; marked `private`, so run it from a checkout). It renders an Expo + `react-native-webview` app that loads your site, generates every icon size with Sharp, and wires up EAS build/submit profiles.
+The generator in `packages/desktop/web2mobile-wrapper` (package name `create-mobile-wrapper`, bin `create-mobile-wrapper`; marked `private`, so run it from a checkout). It renders an Expo + `react-native-webview` app that loads your site, generates every icon size with Sharp, and wires up EAS build/submit profiles.
 
 ## Setup
 

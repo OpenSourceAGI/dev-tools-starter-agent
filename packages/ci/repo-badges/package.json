@@ -1,0 +1,51 @@
+{
+  "name": "repo-badges",
+  "version": "1.0.0",
+  "description": "JSON-config README badge row generator with preset inference (Claude, Next.js, …), custom presets, and a catalog of common GitHub/shields.io badges",
+  "type": "module",
+  "bin": {
+    "repo-badges": "./bin/repo-badges.mjs"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ci": "vitest run --reporter=default --reporter=junit --outputFile=junit.xml --coverage",
+    "coverage": "vitest run --coverage",
+    "example": "node ./bin/repo-badges.mjs ./examples/badges.config.json ./examples/badges.html"
+  },
+  "keywords": [
+    "badges",
+    "shields",
+    "readme",
+    "github",
+    "cli",
+    "presets",
+    "codecov",
+    "discord"
+  ],
+  "author": "vtempest",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenSourceAGI/dev-tools-starter-agent.git",
+    "directory": "packages/ci/repo-badges"
+  },
+  "homepage": "https://github.com/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/ci/repo-badges",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.0",
+    "vitest": "^4.1.0"
+  }
+}

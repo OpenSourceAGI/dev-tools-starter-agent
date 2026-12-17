@@ -4,7 +4,7 @@ description: 'A Node.js script to display key system information with emojis. Cr
 icon: Cpu
 ---
 
-{/* Generated from packages/about-system/README.md by scripts/sync-readme-docs.ts. Edit the README, then run `bun run docs:sync`. */}
+{/* Generated from packages/desktop/about-system/README.md by scripts/sync-readme-docs.ts. Edit the README, then run `bun run docs:sync`. */}
 
 <div align="center">
 <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/">  <img src="https://github.com/user-attachments/assets/05e1fb45-9db9-40c0-80ee-fcfe453453a7" /></a>
@@ -22,7 +22,7 @@ icon: Cpu
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/discussions"><img src="https://img.shields.io/github/discussions/OpenSourceAGI/dev-tools-starter-agent" alt="GitHub Discussions" /></a>
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/commits/master/"><img src="https://img.shields.io/github/last-commit/OpenSourceAGI/dev-tools-starter-agent.svg" alt="GitHub last commit" /></a>
     <br />
-    <a href="https://stackblitz.com/github/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/about-system"><img height="20px" src="https://developer.stackblitz.com/img/open_in_stackblitz.svg" alt="Open in StackBlitz" /></a>
+    <a href="https://stackblitz.com/github/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/desktop/about-system"><img height="20px" src="https://developer.stackblitz.com/img/open_in_stackblitz.svg" alt="Open in StackBlitz" /></a>
     <img src="https://img.shields.io/badge/Bun-14151A?logo=bun&logoColor=white" alt="Bun" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite" /> <img src="https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white" alt="Vitest" />
 </div>
 
@@ -43,7 +43,7 @@ icon: Cpu
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/discussions"><img src="https://img.shields.io/github/discussions/OpenSourceAGI/dev-tools-starter-agent" alt="GitHub Discussions" /></a>
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/commits/master/"><img src="https://img.shields.io/github/last-commit/OpenSourceAGI/dev-tools-starter-agent.svg" alt="GitHub last commit" /></a>
     <br />
-    <a href="https://stackblitz.com/github/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/about-system"><img height="20px" src="https://developer.stackblitz.com/img/open_in_stackblitz.svg" alt="Open in StackBlitz" /></a>
+    <a href="https://stackblitz.com/github/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/desktop/about-system"><img height="20px" src="https://developer.stackblitz.com/img/open_in_stackblitz.svg" alt="Open in StackBlitz" /></a>
     <img src="https://img.shields.io/badge/Bun-14151A?logo=bun&logoColor=white" alt="Bun" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=white" alt="React" /> <img src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" /> <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite" /> <img src="https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white" alt="Vitest" />
 </div>
 
@@ -112,10 +112,10 @@ own OS and architecture** — neither Tauri nor the `bun build --compile` sideca
 which is why `.github/workflows/about-system-desktop.yml` runs the same two commands on a Windows,
 a macOS, an x86_64 Linux, and an aarch64 Linux runner and attaches every artifact to one release.
 
-The app is scaffolded from [`packages/native-app-wrapper`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/native-app-wrapper/) — a Tauri shell
+The app is scaffolded from [`packages/desktop/native-app-wrapper`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/desktop/native-app-wrapper/) — a Tauri shell
 that turns one JSON profile into a native app — and owns its whole identity (name, bundle id,
 version, window, sidecar command) in `native/profiles/about-system.json`. See
-[`native/README.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/about-system/native/README.md) for the development loop, the universal-macOS build, and the
+[`native/README.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/desktop/about-system/native/README.md) for the development loop, the universal-macOS build, and the
 known limitations (no Windows-on-ARM build, since Bun has no `windows-arm64` compile target; and no
 mobile build, since Android and iOS don't let an app spawn a bundled executable).
 
@@ -477,7 +477,7 @@ import type {
 
 ## Links
 
-- [Repository](https://github.com/OpenSourceAGI/StarterDOCS/tree/master/packages/about-system)
+- [Repository](https://github.com/OpenSourceAGI/StarterDOCS/tree/master/packages/desktop/about-system)
 - [Issues](https://github.com/OpenSourceAGI/StarterDOCS/issues)
 
 ---
@@ -488,4 +488,4 @@ Please star this repo for updates! 🌟
 
 ---
 
-Source: [`packages/about-system/README.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/about-system/README.md)
+Source: [`packages/desktop/about-system/README.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/desktop/about-system/README.md)

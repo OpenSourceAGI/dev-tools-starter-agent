@@ -170,7 +170,7 @@ const tree = generateFileTree("/path/to/src", {}, new Set(["test"]), true);
 ### 5. AI Integration Components
 
 Both come from the [`ask-ai-button`](https://www.npmjs.com/package/ask-ai-button) package
-([source](https://github.com/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/ask-ai-button)).
+([source](https://github.com/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/ai/ask-ai-button)).
 
 #### Copy Page Button
 

@@ -7,7 +7,7 @@
  * `<br>` tags. `convertReadmeToMdx` normalises those so the pages compile, and
  * leaves the prose untouched.
  *
- * Every `packages/*` directory with a README gets a page. The curated
+ * Every `packages/<domain>/*` directory with a README gets a page. The curated
  * `PACKAGES` list below sets the sidebar title, icon and category; a package
  * missing from it is still synced, under "Other" with a default icon, so a new
  * package never silently drops out of the docs.
@@ -41,37 +41,37 @@ interface Entry {
 const PACKAGES: Entry[] = [
   {
     category: 'CLI Tools',
-    dir: 'packages/about-system',
+    dir: 'packages/desktop/about-system',
     title: 'about-system',
     icon: 'Cpu',
   },
   {
-    dir: 'packages/api2ai-mcp-generator',
+    dir: 'packages/ai/api2ai-mcp-generator',
     title: 'api2ai',
     icon: 'WandSparkles',
   },
   {
-    dir: 'packages/create-cloud-db',
+    dir: 'packages/data/create-cloud-db',
     title: 'create-cloud-db',
     icon: 'Database',
   },
   {
-    dir: 'packages/create-starter-app',
+    dir: 'packages/ci/create-starter-app',
     title: 'create-starter-app',
     icon: 'Rocket',
   },
   {
-    dir: 'packages/git0-repo-downloader',
+    dir: 'packages/ci/git0-repo-downloader',
     title: 'git0',
     icon: 'GitBranch',
   },
   {
-    dir: 'packages/open-when-ready',
+    dir: 'packages/testing/open-when-ready',
     title: 'open-ready',
     icon: 'Globe',
   },
   {
-    dir: 'packages/server-shell-setup',
+    dir: 'packages/shell/server-shell-setup',
     title: 'server-shell-setup',
     icon: 'HardDrive',
     description:
@@ -79,12 +79,12 @@ const PACKAGES: Entry[] = [
   },
   {
     category: 'Libraries',
-    dir: 'packages/code-tree-graph',
+    dir: 'packages/ai/code-tree-graph',
     title: 'code-tree-graph',
     icon: 'Workflow',
   },
   {
-    dir: 'packages/export-svg-icons-typescript',
+    dir: 'packages/media/export-svg-typescript',
     title: 'export-svg-typescript',
     icon: 'Image',
   },
@@ -94,55 +94,55 @@ const PACKAGES: Entry[] = [
     icon: 'Scale',
   },
   {
-    dir: 'packages/manage-storage',
+    dir: 'packages/data/manage-storage',
     title: 'manage-storage',
     icon: 'HardDrive',
   },
   {
-    dir: 'packages/ask-ai-button',
+    dir: 'packages/ai/ask-ai-button',
     title: 'ask-ai-button',
     icon: 'Sparkles',
   },
   {
-    dir: 'packages/react-app-store-buttons',
+    dir: 'packages/ui/react-app-store-buttons',
     title: 'react-app-store-buttons',
     icon: 'Smartphone',
   },
   {
-    dir: 'packages/setup-git-repo',
+    dir: 'packages/ci/setup-git-repo',
     title: 'setup-git-repo',
     icon: 'GitBranch',
   },
   {
-    dir: 'packages/template-git-repo',
+    dir: 'packages/ci/template-git-repo',
     title: 'template-git-repo',
     icon: 'GitFork',
   },
   {
     category: 'Infrastructure',
-    dir: 'packages/cloudflare-to-claude-fix',
+    dir: 'packages/testing/cloudflare-to-claude-fix',
     title: 'cloudflare-to-claude-fix',
     icon: 'Zap',
     description:
       'Cloudflare Workers queue consumer that fires a Claude Code routine whenever a Workers build fails.',
   },
   {
-    dir: 'packages/native-app-wrapper',
+    dir: 'packages/desktop/native-app-wrapper',
     title: 'native-app-wrapper',
     icon: 'MonitorSmartphone',
   },
   {
-    dir: 'packages/test-google-login',
+    dir: 'packages/testing/test-google-login',
     title: 'test-google-login',
     icon: 'LogIn',
   },
   {
-    dir: 'packages/verify-phone-sms',
+    dir: 'packages/data/verify-phone-sms',
     title: 'verify-phone-sms',
     icon: 'Shield',
   },
   {
-    dir: 'packages/web2mobile-wrapper',
+    dir: 'packages/desktop/web2mobile-wrapper',
     title: 'create-mobile-wrapper',
     icon: 'Smartphone',
     description:
@@ -174,25 +174,29 @@ const APPS: Entry[] = [
 const DEFAULT_PACKAGE_ICON = 'Package'
 
 /**
- * The curated list plus any `packages/*` directory it does not mention, so a
- * package added without touching this file still gets a page.
+ * The curated list plus any `packages/<domain>/*` directory it does not
+ * mention, so a package added without touching this file still gets a page.
  */
 async function discoverPackages(): Promise<Entry[]> {
   const known = new Set(PACKAGES.map((entry) => entry.dir))
-  const dirents = await readdir(path.join(REPO_ROOT, 'packages'), {
-    withFileTypes: true,
-  })
+  const packagesRoot = path.join(REPO_ROOT, 'packages')
+  const domains = await readdir(packagesRoot, { withFileTypes: true })
   const extra: Entry[] = []
 
-  for (const dirent of dirents.sort((a, b) => a.name.localeCompare(b.name))) {
-    const dir = `packages/${dirent.name}`
-    if (!dirent.isDirectory() || known.has(dir) || !findReadme(dir)) continue
-    extra.push({
-      ...(extra.length === 0 ? { category: 'Other' } : {}),
-      dir,
-      title: (await readPackageName(dir)) ?? dirent.name,
-      icon: DEFAULT_PACKAGE_ICON,
-    })
+  for (const domain of domains.sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!domain.isDirectory()) continue
+    const domainDir = path.join(packagesRoot, domain.name)
+    const pkgs = await readdir(domainDir, { withFileTypes: true })
+    for (const pkg of pkgs.sort((a, b) => a.name.localeCompare(b.name))) {
+      const dir = `packages/${domain.name}/${pkg.name}`
+      if (!pkg.isDirectory() || known.has(dir) || !findReadme(dir)) continue
+      extra.push({
+        ...(extra.length === 0 ? { category: 'Other' } : {}),
+        dir,
+        title: (await readPackageName(dir)) ?? pkg.name,
+        icon: DEFAULT_PACKAGE_ICON,
+      })
+    }
   }
 
   if (extra.length) {

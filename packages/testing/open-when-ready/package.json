@@ -1,0 +1,42 @@
+{
+  "name": "open-ready",
+  "version": "0.2.72",
+  "description": "Smart dev server launcher: error→AI search, success→auto-open browser. Any CLI tool.",
+  "type": "module",
+  "bin": {
+    "open-ready": "open-when-ready.mjs"
+  },
+  "scripts": {
+    "ship": "bun x standard-version --release-as patch;rm CHANGELOG.md; npm publish",
+    "owr": "./open-when-ready.mjs bun run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "keywords": [
+    "devtools",
+    "nextjs",
+    "vite",
+    "cli",
+    "automation"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "minimist": "^1.2.8",
+    "opener": "^1.5.2",
+    "wait-on": "^8.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenSourceAGI/dev-tools-starter-agent.git",
+    "directory": "packages/testing/open-when-ready"
+  },
+  "homepage": "https://github.com/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/testing/open-when-ready",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.0",
+    "vitest": "^4.1.0"
+  }
+}

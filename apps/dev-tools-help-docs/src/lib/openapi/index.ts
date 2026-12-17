@@ -8,7 +8,7 @@ import { createOpenAPI } from 'fumadocs-openapi/server'
 export const openapi = createOpenAPI({
   input: {
     'verify-phone-sms': path.resolve(
-      '../../packages/verify-phone-sms/openapi.json'
+      '../../packages/data/verify-phone-sms/openapi.json'
     ),
   },
   proxyUrl: '/api/proxy',

@@ -54,7 +54,7 @@ This app is built on the [`template-nextjs-harness-cloudflare`](../../starter-te
 starter template, which supplies the auth, database and theming layers.
 
 - **Frontend**: Next.js 16, React 19, TypeScript
-- **UI Components**: Radix UI, Tailwind CSS, shadcn/ui, [shadcn-theme-menu](https://github.com/vtempest/GRAB-URL/tree/master/packages/shadcn-theme-menu)
+- **UI Components**: Radix UI, Tailwind CSS, shadcn/ui, [shadcn-theme-menu](https://github.com/vtempest/GRAB-URL/tree/master/packages/ui/shadcn-theme-menu)
 - **Design tokens**: `app/theme-tokens.css`, kept separate from `app/globals.css` so the VS Code extension can import the palette without re-importing Tailwind
 - **Auth**: Better Auth (email + password, Google OAuth, magic links, anonymous dev login)
 - **Database**: Drizzle ORM over libSQL — a local SQLite file by default, or Turso in production

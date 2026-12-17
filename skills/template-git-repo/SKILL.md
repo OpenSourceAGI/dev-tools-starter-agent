@@ -1,11 +1,11 @@
 ---
 name: template-git-repo
-description: Guide to template-git-repo (packages/template-git-repo), the one-command repo setup CLI — writing the GitHub Actions workflows, their helper scripts, turbo.json, codecov.yml and the README badge block into a repository, with detection of repo slug, default branch, package manager and workspace layout. Use when setting up CI for a repo, scaffolding workflows, adding badges to a README, wiring up Turborepo, or troubleshooting the CLI — files unexpectedly skipped, badges missing from the output, "Could not work out which GitHub repo this is", or a rendered workflow still containing {{PLACEHOLDER}}.
+description: Guide to template-git-repo (packages/ci/template-git-repo), the one-command repo setup CLI — writing the GitHub Actions workflows, their helper scripts, turbo.json, codecov.yml and the README badge block into a repository, with detection of repo slug, default branch, package manager and workspace layout. Use when setting up CI for a repo, scaffolding workflows, adding badges to a README, wiring up Turborepo, or troubleshooting the CLI — files unexpectedly skipped, badges missing from the output, "Could not work out which GitHub repo this is", or a rendered workflow still containing {{PLACEHOLDER}}.
 ---
 
 # Working With template-git-repo
 
-The CLI in `packages/template-git-repo`, published as **`template-git-repo`**. It
+The CLI in `packages/ci/template-git-repo`, published as **`template-git-repo`**. It
 gives a repository the CI, publishing, badges and Turborepo setup from
 [qwksearch-research-agent](https://github.com/OpenSourceAGI/qwksearch-research-agent)
 in one command.

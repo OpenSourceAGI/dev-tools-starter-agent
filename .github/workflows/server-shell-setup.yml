@@ -8,12 +8,12 @@ name: server-shell-setup
 on:
   pull_request:
     paths:
-      - "packages/server-shell-setup/**"
+      - "packages/shell/server-shell-setup/**"
       - ".github/workflows/server-shell-setup.yml"
   push:
     branches: [master]
     paths:
-      - "packages/server-shell-setup/**"
+      - "packages/shell/server-shell-setup/**"
       - ".github/workflows/server-shell-setup.yml"
   workflow_dispatch:
 
@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 60
     defaults:
       run:
-        working-directory: packages/server-shell-setup
+        working-directory: packages/shell/server-shell-setup
     steps:
       - uses: actions/checkout@v4
 

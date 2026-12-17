@@ -30,64 +30,64 @@ flag_management:
   individual_flags:
     - name: agent-progress-reporter
       paths:
-        - packages/agent-progress-reporter/
+        - packages/ci/agent-progress-reporter/
     - name: about-system
       paths:
-        - packages/about-system/
+        - packages/desktop/about-system/
     - name: git0-repo-downloader
       paths:
-        - packages/git0-repo-downloader/
+        - packages/ci/git0-repo-downloader/
     - name: legal-terms-privacy-policy
       paths:
         - packages/legal-terms-privacy-policy/
     - name: manage-storage
       paths:
-        - packages/manage-storage/
+        - packages/data/manage-storage/
     - name: setup-git-repo
       paths:
-        - packages/setup-git-repo/
+        - packages/ci/setup-git-repo/
     - name: template-git-repo
       paths:
-        - packages/template-git-repo/
+        - packages/ci/template-git-repo/
     - name: web2mobile-wrapper
       paths:
-        - packages/web2mobile-wrapper/
+        - packages/desktop/web2mobile-wrapper/
     - name: verify-phone-sms
       paths:
-        - packages/verify-phone-sms/
+        - packages/data/verify-phone-sms/
     - name: test-google-login
       paths:
-        - packages/test-google-login/
+        - packages/testing/test-google-login/
     - name: cloudflare-to-claude-fix
       paths:
-        - packages/cloudflare-to-claude-fix/
+        - packages/testing/cloudflare-to-claude-fix/
     - name: code-tree-graph
       paths:
-        - packages/code-tree-graph/
+        - packages/ai/code-tree-graph/
     - name: create-cloud-db
       paths:
-        - packages/create-cloud-db/
+        - packages/data/create-cloud-db/
     - name: create-starter-app
       paths:
-        - packages/create-starter-app/
+        - packages/ci/create-starter-app/
     - name: export-svg-icons-typescript
       paths:
-        - packages/export-svg-icons-typescript/
+        - packages/media/export-svg-typescript/
     - name: native-app-wrapper
       paths:
-        - packages/native-app-wrapper/
+        - packages/desktop/native-app-wrapper/
     - name: open-when-ready
       paths:
-        - packages/open-when-ready/
+        - packages/testing/open-when-ready/
     - name: react-app-store-buttons
       paths:
-        - packages/react-app-store-buttons/
+        - packages/ui/react-app-store-buttons/
     - name: ask-ai-button
       paths:
-        - packages/ask-ai-button/
+        - packages/ai/ask-ai-button/
     - name: repo-badges
       paths:
-        - packages/repo-badges/
+        - packages/ci/repo-badges/
     - name: cccp-vscode-ext
       paths:
         - apps/cccp-vscode-ext/

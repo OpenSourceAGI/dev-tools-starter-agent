@@ -79,9 +79,9 @@ jobs:
         run: |
           failed_packages=""
 
-          for dir in packages/*/; do
+          for dir in packages/*/*/; do
             # The glob leaves a trailing slash; strip it so paths below read
-            # packages/foo/package.json, not packages/foo//package.json.
+            # packages/<domain>/foo/package.json, not packages/...//package.json.
             dir="${dir%/}"
             pkg="$dir/package.json"
 
@@ -175,7 +175,7 @@ jobs:
         run: |
           # One pathspec covering both files: listing package-lock.json on its own
           # fails the step with "pathspec did not match" when no package has one.
-          git add -- ':(glob)packages/*/package*.json'
+          git add -- ':(glob)packages/*/*/package*.json'
 
           if git diff --staged --quiet; then
             echo "No version changes to commit"

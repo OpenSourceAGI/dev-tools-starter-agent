@@ -124,7 +124,7 @@ asking.
 **Add a badge the template does not ship.** Put it on its own line at the right
 row, with four spaces of indentation. If it needs a value the user might not
 have, add `<!-- badge:NAME -->` at the start of the line and an entry in
-`OPTIONAL_BADGES` in `packages/setup-git-repo/src/template.mjs` mapping that name
+`OPTIONAL_BADGES` in `packages/ci/setup-git-repo/src/template.mjs` mapping that name
 to the placeholders it needs — then it gets dropped rather than shipped broken.
 
 **Show a real uptime number** instead of the static "Status" chip, using a

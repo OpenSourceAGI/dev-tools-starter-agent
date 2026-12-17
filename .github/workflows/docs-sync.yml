@@ -1,6 +1,6 @@
 name: Sync package READMEs into docs
 
-# Copies every packages/*/README.md (and the app READMEs) into
+# Copies every packages/*/*/README.md (and the app READMEs) into
 # apps/dev-tools-help-docs/content/docs/(index)/{packages,apps}/ as MDX pages
 # with title / description / icon frontmatter, then commits the result so the
 # docs host publishes the up-to-date pages.
@@ -9,9 +9,9 @@ on:
   push:
     branches: [master]
     paths:
-      - 'packages/*/README.md'
-      - 'packages/*/readme.md'
-      - 'packages/*/package.json'
+      - 'packages/*/*/README.md'
+      - 'packages/*/*/readme.md'
+      - 'packages/*/*/package.json'
       - 'apps/*/README.md'
       - 'apps/*/readme.md'
       - 'apps/dev-tools-help-docs/scripts/sync-readme-docs.ts'

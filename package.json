@@ -12,7 +12,14 @@
     "url": "https://github.com/OpenSourceAGI/dev-tools-starter-agent"
   },
   "workspaces": [
-    "packages/*",
+    "packages/ai/*",
+    "packages/ci/*",
+    "packages/data/*",
+    "packages/desktop/*",
+    "packages/media/*",
+    "packages/shell/*",
+    "packages/testing/*",
+    "packages/ui/*",
     "apps/*"
   ],
   "scripts": {

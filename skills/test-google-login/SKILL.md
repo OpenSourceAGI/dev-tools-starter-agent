@@ -1,11 +1,11 @@
 ---
 name: test-google-login
-description: Guide to test-google-login (packages/test-google-login), the Google sign-in test harness — persisting a Playwright storageState under playwright/.auth/, the requireStoredSession setup-project guard, bootstrapAppSession against a test-only endpoint, the opt-in signInWithGoogle real-Google path, the storageState↔Puppeteer cookie conversion, and the Cloudflare Browser Rendering Durable Object that replays a session. Use when working with test-google-login or troubleshooting Google-login E2E tests — a suite that suddenly redirects to /login, "Missing persisted auth state", an expired or stale state file, cookies that restore but localStorage that does not, session cookies vanishing in Puppeteer, a CDP "invalid cookie fields" error, a Worker returning 503 or 401, real Google sign-in hitting a consent screen or CAPTCHA, or deciding where a storage-state file may safely go.
+description: Guide to test-google-login (packages/testing/test-google-login), the Google sign-in test harness — persisting a Playwright storageState under playwright/.auth/, the requireStoredSession setup-project guard, bootstrapAppSession against a test-only endpoint, the opt-in signInWithGoogle real-Google path, the storageState↔Puppeteer cookie conversion, and the Cloudflare Browser Rendering Durable Object that replays a session. Use when working with test-google-login or troubleshooting Google-login E2E tests — a suite that suddenly redirects to /login, "Missing persisted auth state", an expired or stale state file, cookies that restore but localStorage that does not, session cookies vanishing in Puppeteer, a CDP "invalid cookie fields" error, a Worker returning 503 or 401, real Google sign-in hitting a consent screen or CAPTCHA, or deciding where a storage-state file may safely go.
 ---
 
 # Working With test-google-login
 
-The package in `packages/test-google-login`, published as **`test-google-login`**.
+The package in `packages/testing/test-google-login`, published as **`test-google-login`**.
 Two entry points from one session file: `test-google-login` (Node/Playwright) and
 `test-google-login/worker` (Cloudflare Browser Rendering Durable Object). Zero
 runtime dependencies — Playwright and `@cloudflare/puppeteer` are optional peers,
@@ -113,7 +113,7 @@ The endpoint must 404 in production (ideally not be in the bundle at all),
 compare its secret in constant time, and produce the identical session format,
 claims, roles and cookie attributes. An endpoint that mints a subtly different
 session turns the suite into a test of a code path that never ships. Worked
-example: `packages/test-google-login/examples/test-auth-endpoint.ts`.
+example: `packages/testing/test-google-login/examples/test-auth-endpoint.ts`.
 
 **Narrow the origins when restoring.** A state captured through a real Google
 sign-in also carries `accounts.google.com` storage. Restoring it means navigating
@@ -202,5 +202,5 @@ If you are hand-rolling any of this, these are the bugs you will hit:
   output". Do not weaken one to accommodate a new field; that is the feature.
 - `src/state-core.ts` is the Worker-safe half and must stay free of Node builtins;
   `src/storage-state.ts` is the filesystem layer and re-exports it.
-- Update `README.md`, this skill and `packages/test-google-login/CLAUDE.md` when
+- Update `README.md`, this skill and `packages/testing/test-google-login/CLAUDE.md` when
   public behaviour changes.

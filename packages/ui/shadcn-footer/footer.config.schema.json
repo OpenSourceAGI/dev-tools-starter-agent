@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OpenSourceAGI/dev-tools-starter-agent/packages/ui/shadcn-footer/footer.config.schema.json",
+  "title": "shadcn-footer config",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "variant": {
+      "type": "string",
+      "enum": [
+        "large-01", "large-02", "large-03", "large-04", "large-05", "large-06",
+        "large-07", "large-08", "large-09", "large-10", "large-11", "large-12",
+        "large-13", "large-14", "large-15", "large-16",
+        "small-01", "small-02", "small-03", "small-04"
+      ]
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["default", "brand"]
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "href": { "type": "string" },
+        "logoSrc": { "type": "string" },
+        "logoAlt": { "type": "string" },
+        "tagline": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "links": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/link" }
+          }
+        },
+        "required": ["title", "links"]
+      }
+    },
+    "navLinks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/link" }
+    },
+    "social": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "network": { "type": "string" },
+          "href": { "type": "string" },
+          "label": { "type": "string" }
+        },
+        "required": ["network", "href"]
+      }
+    },
+    "newsletter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "heading": { "type": "string" },
+        "description": { "type": "string" },
+        "placeholder": { "type": "string" },
+        "buttonLabel": { "type": "string" }
+      }
+    },
+    "legal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "copyright": { "type": "string" },
+        "links": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/link" }
+        }
+      }
+    },
+    "cta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "heading": { "type": "string" },
+        "description": { "type": "string" },
+        "primaryLabel": { "type": "string" },
+        "primaryHref": { "type": "string" },
+        "secondaryLabel": { "type": "string" },
+        "secondaryHref": { "type": "string" }
+      }
+    },
+    "appBadges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "store": { "type": "string" },
+          "href": { "type": "string" },
+          "label": { "type": "string" }
+        },
+        "required": ["store", "href"]
+      }
+    },
+    "socialProof": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "badge": { "type": "string" },
+        "caption": { "type": "string" },
+        "logos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "src": { "type": "string" }
+            },
+            "required": ["name"]
+          }
+        }
+      }
+    },
+    "className": { "type": "string" }
+  },
+  "$defs": {
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string" },
+        "href": { "type": "string" },
+        "badge": { "type": "string" },
+        "external": { "type": "boolean" }
+      },
+      "required": ["label", "href"]
+    }
+  }
+}
