@@ -1,11 +1,11 @@
 ---
 name: git0
-description: Guide to git0 (packages/git0-repo-downloader), the GitHub repo search-download-setup CLI — the g / gg / git0 / fm commands, searching by keyword vs downloading by URL or owner/repo, partial-path downloads from /tree/ and /blob/ links, the --history and --history-only .git options, release binaries for your platform, automatic dependency install per project type, IDE launch, GITHUB_TOKEN rate limits, and the --service background install service that lets website download buttons install a release and show progress in the button. Use when working with git0 or troubleshooting it — "API rate limit exceeded", searches returning nothing, downloads landing in a suffixed folder, a sub-path download coming back empty, git history not attaching, dependency install or IDE launch not firing, or release assets missing for a platform.
+description: Guide to git0 (packages/ci/git0-repo-downloader), the GitHub repo search-download-setup CLI — the g / gg / git0 / fm commands, searching by keyword vs downloading by URL or owner/repo, partial-path downloads from /tree/ and /blob/ links, the --history and --history-only .git options, release binaries for your platform, automatic dependency install per project type, IDE launch, GITHUB_TOKEN rate limits, and the --service background install service that lets website download buttons install a release and show progress in the button. Use when working with git0 or troubleshooting it — "API rate limit exceeded", searches returning nothing, downloads landing in a suffixed folder, a sub-path download coming back empty, git history not attaching, dependency install or IDE launch not firing, or release assets missing for a platform.
 ---
 
 # Working With git0
 
-The CLI in `packages/git0-repo-downloader`, published as **`git0`**. It replaces the clone → cd → install → open dance with one command: it downloads a repo tarball (no `.git` history, extracted while streaming, so faster than `git clone`), detects the project type, installs dependencies, and opens your editor.
+The CLI in `packages/ci/git0-repo-downloader`, published as **`git0`**. It replaces the clone → cd → install → open dance with one command: it downloads a repo tarball (no `.git` history, extracted while streaming, so faster than `git clone`), detects the project type, installs dependencies, and opens your editor.
 
 ## Setup
 

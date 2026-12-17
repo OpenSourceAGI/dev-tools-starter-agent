@@ -5,11 +5,11 @@ description: How to set up the GitHub Actions workflows from the qwksearch refer
 
 # Setting Up These GitHub Actions
 
-The five workflows in `packages/template-git-repo/template/.github/workflows/`,
+The five workflows in `packages/ci/template-git-repo/template/.github/workflows/`,
 as shipped to a repo by `bunx template-git-repo`. Each one encodes a specific
 failure; this is what they are and how to get them running.
 
-Full reference: `packages/template-git-repo/docs/ACTIONS.md`.
+Full reference: `packages/ci/template-git-repo/docs/ACTIONS.md`.
 
 ## Setup
 

@@ -19,10 +19,10 @@ const GH_TREE =
 const IGNORE = ['test', 'tests', 'benchmark', 'docs', 'coverage', 'web']
 
 export const DEMO_PACKAGES = [
-  { name: 'code-tree-graph', dir: 'packages/code-tree-graph' },
-  { name: 'git0', dir: 'packages/git0-repo-downloader/src' },
-  { name: 'about-system', dir: 'packages/about-system/src' },
-  { name: 'manage-storage', dir: 'packages/manage-storage/src' },
+  { name: 'code-tree-graph', dir: 'packages/ai/code-tree-graph' },
+  { name: 'git0', dir: 'packages/ci/git0-repo-downloader/src' },
+  { name: 'about-system', dir: 'packages/desktop/about-system/src' },
+  { name: 'manage-storage', dir: 'packages/data/manage-storage/src' },
 ] as const
 
 /**

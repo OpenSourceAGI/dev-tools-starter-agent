@@ -1,11 +1,11 @@
 ---
 name: react-app-store-buttons
-description: Guide to the app store download badges in packages/react-app-store-buttons — rendering DownloadAppButton for iOS, Android, Chrome, macOS, Windows, Linux and Snap, appId vs href, native deep links, autoHighlight OS detection, badge sizing, the styles import, and the getOS/buildStoreUrl/buildDeepLink helpers. Use when working with these buttons or troubleshooting them — a badge that doesn't render, the wrong package name on install, deep links that don't open the store app, highlight not matching the user's OS, or SSR/hydration mismatches from userAgent detection.
+description: Guide to the app store download badges in packages/ui/react-app-store-buttons — rendering DownloadAppButton for iOS, Android, Chrome, macOS, Windows, Linux and Snap, appId vs href, native deep links, autoHighlight OS detection, badge sizing, the styles import, and the getOS/buildStoreUrl/buildDeepLink helpers. Use when working with these buttons or troubleshooting them — a badge that doesn't render, the wrong package name on install, deep links that don't open the store app, highlight not matching the user's OS, or SSR/hydration mismatches from userAgent detection.
 ---
 
 # Working With the App Store Buttons
 
-The React badge components in `packages/react-app-store-buttons`, published to npm as `react-app-store-buttons` (`npm install react-app-store-buttons`). The old name `react-native-app-buttons` is a stale earlier package frozen at 0.1.4; don't install it. Badge images are bundled as assets, so nothing is fetched from a CDN.
+The React badge components in `packages/ui/react-app-store-buttons`, published to npm as `react-app-store-buttons` (`npm install react-app-store-buttons`). The old name `react-native-app-buttons` is a stale earlier package frozen at 0.1.4; don't install it. Badge images are bundled as assets, so nothing is fetched from a CDN.
 
 ## Setup
 

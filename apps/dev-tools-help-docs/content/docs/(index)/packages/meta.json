@@ -13,6 +13,7 @@
     "server-shell-setup",
     "---Libraries---",
     "code-tree-graph",
+    "export-svg-typescript",
     "manage-storage",
     "ask-ai-button",
     "react-app-store-buttons",
@@ -26,12 +27,11 @@
     "web2mobile-wrapper",
     "---Other---",
     "agent-progress-reporter",
-    "export-svg-typescript",
-    "news-blog",
     "repo-badges",
+    "share-image",
+    "news-blog",
     "shadcn-footer",
     "shadcn-sidebar",
-    "shadcn-theme-menu",
-    "share-image"
+    "shadcn-theme-menu"
   ]
 }

@@ -5,7 +5,7 @@
  * skill.
  *
  * The root README's badge block is the repo's: stars, commit activity, the
- * monorepo's coverage. Pasting it into `packages/manage-storage/README.md` makes
+ * monorepo's coverage. Pasting it into `packages/data/manage-storage/README.md` makes
  * the package look busier than it is and says nothing about the package — the
  * download count belongs to whichever package the root block happened to
  * advertise, and the coverage number mixes in sixteen others. So each package
@@ -37,13 +37,13 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-import { renderBadgeBlock } from '../../packages/template-git-repo/src/badges.js'
-import { buildContext, detectStack } from '../../packages/template-git-repo/src/context.js'
+import { renderBadgeBlock } from '../../packages/ci/template-git-repo/src/badges.js'
+import { buildContext, detectStack } from '../../packages/ci/template-git-repo/src/context.js'
 import {
   END_MARKER,
   START_MARKER,
   injectBadges,
-} from '../../packages/template-git-repo/src/readme.js'
+} from '../../packages/ci/template-git-repo/src/readme.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -55,13 +55,16 @@ const DOCS_SITE = 'https://1computer.online'
  * publishes what is in it.
  *
  * `npm` is not read off the `private` field: the publish workflow loops over
- * `packages/*` and nothing else, so a non-private app — a Worker, an extension —
- * has a package.json name that is not on the registry. Rendering npm badges from
- * it produces five grey "invalid" images.
+ * domain globs under packages/ (and nothing else), so a non-private app — a
+ * Worker, an extension — has a package.json name that is not on the registry.
+ * Rendering npm badges from it produces five grey "invalid" images.
+ *
+ * Packages live one domain folder deep (packages/ui/shadcn-footer); apps stay
+ * flat under apps/.
  */
 const SECTIONS = [
-  { dir: 'packages', docsSlug: 'packages', npm: true },
-  { dir: 'apps', docsSlug: 'apps', npm: false },
+  { dir: 'packages', docsSlug: 'packages', npm: true, nested: true },
+  { dir: 'apps', docsSlug: 'apps', npm: false, nested: false },
 ]
 
 /**
@@ -260,23 +263,62 @@ export function siteUrl(manifest) {
  * @param {Record<string, any>} repoContext the repo-level context (slug, branch)
  * @returns {{ dir: string, slug: string, readme: string, overrides: Record<string, string | undefined> }[]}
  */
+/**
+ * Directories that hold a package README, relative to `parent`.
+ *
+ * Flat sections (`apps/foo`) yield one level; nested sections
+ * (`packages/ui/foo`) yield domain/package pairs.
+ *
+ * @param {string} parent
+ * @param {boolean} nested
+ * @returns {{ relative: string, slug: string, abs: string }[]}
+ */
+function listPackageDirs(parent, nested) {
+  const out = []
+  if (!fs.existsSync(parent)) return out
+
+  for (const child of fs
+    .readdirSync(parent, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!nested) {
+      out.push({
+        relative: child.name,
+        slug: child.name,
+        abs: path.join(parent, child.name),
+      })
+      continue
+    }
+
+    const domainDir = path.join(parent, child.name)
+    for (const pkg of fs
+      .readdirSync(domainDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .sort((a, b) => a.name.localeCompare(b.name))) {
+      out.push({
+        relative: `${child.name}/${pkg.name}`,
+        slug: pkg.name,
+        abs: path.join(domainDir, pkg.name),
+      })
+    }
+  }
+
+  return out
+}
+
 export function collectEntries(repoContext) {
   const codecovFlags = readCodecovFlags(repoContext.root)
   const entries = []
 
-  for (const { dir, docsSlug, npm } of SECTIONS) {
+  for (const { dir, docsSlug, npm, nested } of SECTIONS) {
     const parent = path.join(repoContext.root, dir)
-    if (!fs.existsSync(parent)) continue
 
-    for (const child of fs
-      .readdirSync(parent, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .sort((a, b) => a.name.localeCompare(b.name))) {
-      const relative = `${dir}/${child.name}`
-      const readme = findReadme(path.join(parent, child.name))
+    for (const { relative, slug, abs } of listPackageDirs(parent, nested)) {
+      const readme = findReadme(abs)
       if (!readme) continue
 
-      const manifest = readJson(path.join(parent, child.name, 'package.json'))
+      const packagePath = `${dir}/${relative}`
+      const manifest = readJson(path.join(abs, 'package.json'))
       // A private package has no npm page, no download count and no published
       // tarball to measure, so the npm badges are skipped for it — as they are
       // for anything outside the directory the publish workflow covers.
@@ -284,22 +326,22 @@ export function collectEntries(repoContext) {
         npm && manifest?.name && !manifest.private ? manifest.name : undefined
 
       entries.push({
-        dir: relative,
-        slug: child.name,
+        dir: packagePath,
+        slug,
         readme,
         overrides: {
           npmPackage: published,
           websiteUrl: siteUrl(manifest),
-          codecovFlag: codecovFlags.get(`${relative}/`),
-          docsUrl: `${DOCS_SITE}/docs/${docsSlug}/${child.name}`,
+          codecovFlag: codecovFlags.get(`${packagePath}/`),
+          docsUrl: `${DOCS_SITE}/docs/${docsSlug}/${slug}`,
           // Not gated on `published`: StackBlitz boots from the manifest at the
           // path, not from the registry, so a private package or an app runs
           // there just as well as a published one. What it needs is a
           // package.json at that path and a runtime it can host — hence the
           // manifest check and the NO_STACKBLITZ list.
           stackblitzUrl:
-            manifest && !NO_STACKBLITZ.has(child.name)
-              ? `https://stackblitz.com/github/${repoContext.repoSlug}/tree/${repoContext.defaultBranch}/${relative}`
+            manifest && !NO_STACKBLITZ.has(slug)
+              ? `https://stackblitz.com/github/${repoContext.repoSlug}/tree/${repoContext.defaultBranch}/${packagePath}`
               : undefined,
           // Read off this package's own dependencies, not the repo's. The
           // catalog shares one install, so a repo-wide stack row would put

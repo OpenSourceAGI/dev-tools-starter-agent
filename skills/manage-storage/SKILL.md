@@ -1,11 +1,11 @@
 ---
 name: manage-storage
-description: Guide to manage-storage (packages/manage-storage), the unified S3 / Cloudflare R2 / Backblaze B2 / Google Cloud Storage client — the StorageManager class and its upload/download/list/exists/copy/rename/delete/deleteAll methods, provider auto-detection from env vars, constructor credentials for Workers and serverless, and the deprecated manageStorage(action, options) function. Use when working with manage-storage or troubleshooting it — "missing credentials", credentials that work locally but not on the edge, wrong bucket or region, 403/SignatureDoesNotMatch, downloads coming back as the wrong type, list returning nothing or stopping at 1000 keys, or migrating a caller off manageStorage().
+description: Guide to manage-storage (packages/data/manage-storage), the unified S3 / Cloudflare R2 / Backblaze B2 / Google Cloud Storage client — the StorageManager class and its upload/download/list/exists/copy/rename/delete/deleteAll methods, provider auto-detection from env vars, constructor credentials for Workers and serverless, and the deprecated manageStorage(action, options) function. Use when working with manage-storage or troubleshooting it — "missing credentials", credentials that work locally but not on the edge, wrong bucket or region, 403/SignatureDoesNotMatch, downloads coming back as the wrong type, list returning nothing or stopping at 1000 keys, or migrating a caller off manageStorage().
 ---
 
 # Working With manage-storage
 
-The library in `packages/manage-storage`, published as **`manage-storage`**. One
+The library in `packages/data/manage-storage`, published as **`manage-storage`**. One
 class, `StorageManager`, built on `@aws-sdk/client-s3` and pointed at whichever
 S3-compatible provider the environment configures. Exact signatures and return
 shapes live in [API.md](API.md).

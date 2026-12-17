@@ -8,8 +8,8 @@ description: The README badge template from qwksearch-research-agent — which b
 The badge row from
 [qwksearch-research-agent](https://github.com/OpenSourceAGI/qwksearch-research-agent),
 as a catalog you can render rather than a block to copy-paste. Lives in
-`packages/template-git-repo/src/badges.js`; the generated reference is
-`packages/template-git-repo/docs/BADGES.md`.
+`packages/ci/template-git-repo/src/badges.js`; the generated reference is
+`packages/ci/template-git-repo/docs/BADGES.md`.
 
 ## Setup
 

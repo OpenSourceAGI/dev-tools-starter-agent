@@ -1,0 +1,61 @@
+{
+  "name": "agent-progress-reporter",
+  "version": "1.0.0",
+  "description": "Weekly work report from git commits and merged PRs — publish to GitHub Issues, Linear, and/or Plane via GitHub Actions",
+  "type": "module",
+  "bin": {
+    "agent-progress-reporter": "./dist/report.js"
+  },
+  "main": "./dist/report.js",
+  "types": "./dist/report.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/report.d.ts",
+      "import": "./dist/report.js"
+    },
+    "./publish": {
+      "types": "./dist/publish.d.ts",
+      "import": "./dist/publish.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    ".github/workflows"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ci": "vitest run --reporter=default --reporter=junit --outputFile=junit.xml --coverage",
+    "coverage": "vitest run --coverage",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "github-actions",
+    "weekly-report",
+    "linear",
+    "plane",
+    "progress",
+    "changelog",
+    "ci"
+  ],
+  "author": "vtempest",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenSourceAGI/dev-tools-starter-agent.git",
+    "directory": "packages/ci/agent-progress-reporter"
+  },
+  "homepage": "https://github.com/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/ci/agent-progress-reporter",
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@vitest/coverage-v8": "^4.1.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  }
+}

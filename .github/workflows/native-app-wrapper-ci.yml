@@ -8,14 +8,14 @@ name: native-app-wrapper
 on:
   pull_request:
     paths:
-      - "packages/native-app-wrapper/**"
-      - "packages/about-system/native/**"
+      - "packages/desktop/native-app-wrapper/**"
+      - "packages/desktop/about-system/native/**"
       - ".github/workflows/native-app-wrapper-ci.yml"
   push:
     branches: [master]
     paths:
-      - "packages/native-app-wrapper/**"
-      - "packages/about-system/native/**"
+      - "packages/desktop/native-app-wrapper/**"
+      - "packages/desktop/about-system/native/**"
 
 jobs:
   generated-files-match-profiles:
@@ -23,8 +23,8 @@ jobs:
     strategy:
       matrix:
         app:
-          - packages/native-app-wrapper
-          - packages/about-system/native
+          - packages/desktop/native-app-wrapper
+          - packages/desktop/about-system/native
     steps:
       - uses: actions/checkout@v4
 

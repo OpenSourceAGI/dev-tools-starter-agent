@@ -23,8 +23,8 @@ permissions:
   contents: write
 
 env:
-  APP_DIR: packages/about-system/native
-  CLI_DIR: packages/about-system
+  APP_DIR: packages/desktop/about-system/native
+  CLI_DIR: packages/desktop/about-system
 
 jobs:
   build:

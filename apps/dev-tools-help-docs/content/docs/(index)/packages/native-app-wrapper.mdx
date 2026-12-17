@@ -4,7 +4,7 @@ description: 'Tauri scaffold that packages a website or a bundled CLI as a nativ
 icon: MonitorSmartphone
 ---
 
-{/* Generated from packages/native-app-wrapper/README.md by scripts/sync-readme-docs.ts. Edit the README, then run `bun run docs:sync`. */}
+{/* Generated from packages/desktop/native-app-wrapper/README.md by scripts/sync-readme-docs.ts. Edit the README, then run `bun run docs:sync`. */}
 
 <div align="center">
     <a href="https://1computer.online/docs/packages/native-app-wrapper"><img src="https://img.shields.io/badge/Docs-blue?logo=ReadTheDocs&logoColor=white" alt="Documentation" /></a>
@@ -37,9 +37,9 @@ A [Tauri](https://tauri.app) shell that turns one JSON profile into a native des
 - **A command-line tool** (`"mode": "local"`) — a bundled HTML frontend backed by the CLI itself,
   shipped alongside the app binary as a [Tauri sidecar](https://v2.tauri.app/develop/sidecar/), so
   the app runs with no Node, Python, or other runtime installed on the user's machine. See
-  [`docs/LOCAL_APPS.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/native-app-wrapper/docs/LOCAL_APPS.md).
+  [`docs/LOCAL_APPS.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/desktop/native-app-wrapper/docs/LOCAL_APPS.md).
 
-`packages/about-system/native` is a working example of the second kind — the `about-system`
+`packages/desktop/about-system/native` is a working example of the second kind — the `about-system`
 CLI shipped as an installable desktop app for all three desktop OSes.
 
 ## What this is not
@@ -55,7 +55,7 @@ belongs in the app being wrapped.
 Scaffold a copy of the wrapper for your own app:
 
 ```bash
-cd packages/native-app-wrapper
+cd packages/desktop/native-app-wrapper
 node bin/cli.js init ../../apps/my-app/native --profile-file ./my-app.json
 cd ../../apps/my-app/native
 npm install
@@ -120,4 +120,4 @@ browser tab would. Local mode is the opposite tradeoff — everything is bundled
 
 ---
 
-Source: [`packages/native-app-wrapper/README.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/native-app-wrapper/README.md)
+Source: [`packages/desktop/native-app-wrapper/README.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/desktop/native-app-wrapper/README.md)

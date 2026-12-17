@@ -1,19 +1,19 @@
 ---
 name: native-app-wrapper
-description: Guide to native-app-wrapper (packages/native-app-wrapper), the Tauri scaffold that packages a website or a bundled CLI as a native desktop and mobile app from one JSON profile — remote vs local mode, the generated tauri.conf.json/Rust constants/remote capability, the sidecar bridge for shipping a CLI as a GUI, placeholder icon generation, and `init` scaffolding. Use when wrapping something as a native app or troubleshooting one — a build that fails on a missing sidecar binary or icon, a deep-link OAuth login that never returns, `sidecar_output` refusing to run, target-triple naming, or store submission of a webview wrapper.
+description: Guide to native-app-wrapper (packages/desktop/native-app-wrapper), the Tauri scaffold that packages a website or a bundled CLI as a native desktop and mobile app from one JSON profile — remote vs local mode, the generated tauri.conf.json/Rust constants/remote capability, the sidecar bridge for shipping a CLI as a GUI, placeholder icon generation, and `init` scaffolding. Use when wrapping something as a native app or troubleshooting one — a build that fails on a missing sidecar binary or icon, a deep-link OAuth login that never returns, `sidecar_output` refusing to run, target-triple naming, or store submission of a webview wrapper.
 ---
 
 # Working With native-app-wrapper
 
-The scaffold in `packages/native-app-wrapper` (marked `private`, so run it from a checkout). It renders a [Tauri 2](https://v2.tauri.app) app whose entire identity comes from one profile JSON, and packages one of two things:
+The scaffold in `packages/desktop/native-app-wrapper` (marked `private`, so run it from a checkout). It renders a [Tauri 2](https://v2.tauri.app) app whose entire identity comes from one profile JSON, and packages one of two things:
 
 - **`"mode": "remote"`** — the window loads a live website. The wrapper adds what a browser tab can't: an OS-registered app icon and installer, a deep-link handoff so OAuth can happen in the system browser, and a fullscreen toggle.
-- **`"mode": "local"`** — the window loads a bundled `dist/`, and a CLI compiled to a single executable ships beside it as a Tauri sidecar. The app then needs no Node/Python/runtime on the user's machine. `packages/about-system/native` is the worked example.
+- **`"mode": "local"`** — the window loads a bundled `dist/`, and a CLI compiled to a single executable ships beside it as a Tauri sidecar. The app then needs no Node/Python/runtime on the user's machine. `packages/desktop/about-system/native` is the worked example.
 
 ## Setup
 
 ```bash
-cd packages/native-app-wrapper
+cd packages/desktop/native-app-wrapper
 node bin/cli.js init <target-dir> --profile-file <your-profile.json>
 cd <target-dir> && npm install && npm run dev
 ```

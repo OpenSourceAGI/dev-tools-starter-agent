@@ -4,7 +4,7 @@ description: 'End-to-end test harness for Google sign-in: persist a Playwright s
 icon: LogIn
 ---
 
-{/* Generated from packages/test-google-login/README.md by scripts/sync-readme-docs.ts. Edit the README, then run `bun run docs:sync`. */}
+{/* Generated from packages/testing/test-google-login/README.md by scripts/sync-readme-docs.ts. Edit the README, then run `bun run docs:sync`. */}
 
 <div align="center">
     <a href="https://1computer.online/docs/packages/test-google-login"><img src="https://img.shields.io/badge/Docs-blue?logo=ReadTheDocs&logoColor=white" alt="Documentation" /></a>
@@ -23,7 +23,7 @@ icon: LogIn
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/discussions"><img src="https://img.shields.io/github/discussions/OpenSourceAGI/dev-tools-starter-agent" alt="GitHub Discussions" /></a>
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/commits/master/"><img src="https://img.shields.io/github/last-commit/OpenSourceAGI/dev-tools-starter-agent.svg" alt="GitHub last commit" /></a>
     <br />
-    <a href="https://stackblitz.com/github/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/test-google-login"><img height="20px" src="https://developer.stackblitz.com/img/open_in_stackblitz.svg" alt="Open in StackBlitz" /></a>
+    <a href="https://stackblitz.com/github/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/testing/test-google-login"><img height="20px" src="https://developer.stackblitz.com/img/open_in_stackblitz.svg" alt="Open in StackBlitz" /></a>
     <img src="https://img.shields.io/badge/Bun-14151A?logo=bun&logoColor=white" alt="Bun" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/Cloudflare%20Workers-F38020?logo=cloudflareworkers&logoColor=white" alt="Cloudflare Workers" /> <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite" /> <img src="https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white" alt="Vitest" /> <img src="https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white" alt="Playwright" />
 </div>
 
@@ -192,7 +192,7 @@ setup("create authenticated test session", async ({ page, context, request }) =>
 
 State is regenerated each run, no Google traffic is involved, and a PR check can
 never fail because Google showed a consent screen. See
-[`examples/test-auth-endpoint.ts`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/test-google-login/examples/test-auth-endpoint.ts) for the
+[`examples/test-auth-endpoint.ts`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/testing/test-google-login/examples/test-auth-endpoint.ts) for the
 endpoint — it must 404 in production, require a strong secret compared in
 constant time, and create a session identical to the real callback's.
 
@@ -278,7 +278,7 @@ curl -X POST "$WORKER/check?session=signed-in" \
 `rejectUrl` matters: a redirect to `/login` returns `200`, so without it a
 signed-out check reads as a pass.
 
-See [`examples/worker-check.ts`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/test-google-login/examples/worker-check.ts) for the whole loop.
+See [`examples/worker-check.ts`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/testing/test-google-login/examples/worker-check.ts) for the whole loop.
 
 ### Carrying a session between Playwright and Puppeteer
 
@@ -360,12 +360,12 @@ there, restore it yourself with an init script.
 | `GoogleLoginBrowser` / `handleRequest` | The Durable Object and the Worker entry |
 
 Full details in the agent skill:
-[`skills/test-google-login`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/skills/test-google-login/SKILL.md).
+[`skills/test-google-login`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/skills/test-google-login/SKILL.md).
 
 ## Development
 
 ```bash
-cd packages/test-google-login
+cd packages/testing/test-google-login
 bun run test        # no browser is launched
 bun run build       # two entries: index (Node) and worker (Cloudflare)
 bun run typecheck
@@ -381,4 +381,4 @@ MIT
 
 ---
 
-Source: [`packages/test-google-login/README.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/test-google-login/README.md)
+Source: [`packages/testing/test-google-login/README.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/testing/test-google-login/README.md)

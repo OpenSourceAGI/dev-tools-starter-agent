@@ -4,7 +4,7 @@ description: 'Weekly work report from git commits and merged PRs — publish to 
 icon: Package
 ---
 
-{/* Generated from packages/agent-progress-reporter/README.md by scripts/sync-readme-docs.ts. Edit the README, then run `bun run docs:sync`. */}
+{/* Generated from packages/ci/agent-progress-reporter/README.md by scripts/sync-readme-docs.ts. Edit the README, then run `bun run docs:sync`. */}
 
 <div align="center">
     <a href="https://1computer.online/docs/packages/agent-progress-reporter"><img src="https://img.shields.io/badge/Docs-blue?logo=ReadTheDocs&logoColor=white" alt="Documentation" /></a>
@@ -23,7 +23,7 @@ icon: Package
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/discussions"><img src="https://img.shields.io/github/discussions/OpenSourceAGI/dev-tools-starter-agent" alt="GitHub Discussions" /></a>
     <a href="https://github.com/OpenSourceAGI/dev-tools-starter-agent/commits/master/"><img src="https://img.shields.io/github/last-commit/OpenSourceAGI/dev-tools-starter-agent.svg" alt="GitHub last commit" /></a>
     <br />
-    <a href="https://stackblitz.com/github/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/agent-progress-reporter"><img height="20px" src="https://developer.stackblitz.com/img/open_in_stackblitz.svg" alt="Open in StackBlitz" /></a>
+    <a href="https://stackblitz.com/github/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/ci/agent-progress-reporter"><img height="20px" src="https://developer.stackblitz.com/img/open_in_stackblitz.svg" alt="Open in StackBlitz" /></a>
     <img src="https://img.shields.io/badge/Bun-14151A?logo=bun&logoColor=white" alt="Bun" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white" alt="Vitest" />
 </div>
 
@@ -37,13 +37,13 @@ workflow.
 ### 1. Copy the workflow
 
 Copy
-[`.github/workflows/weekly-report.yml`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/agent-progress-reporter/.github/workflows/weekly-report.yml)
+[`.github/workflows/weekly-report.yml`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/ci/agent-progress-reporter/.github/workflows/weekly-report.yml)
 into your repository at the same path:
 
 ```bash
 mkdir -p .github/workflows
 curl -fsSL \
-  https://raw.githubusercontent.com/OpenSourceAGI/dev-tools-starter-agent/master/packages/agent-progress-reporter/.github/workflows/weekly-report.yml \
+  https://raw.githubusercontent.com/OpenSourceAGI/dev-tools-starter-agent/master/packages/ci/agent-progress-reporter/.github/workflows/weekly-report.yml \
   -o .github/workflows/weekly-report.yml
 ```
 
@@ -78,7 +78,7 @@ You can override targets per run with the workflow `targets` input.
 `GITHUB_TOKEN` is provided by Actions automatically for the GitHub issue path.
 
 Full setup, health rules, troubleshooting, free-tier comparison, and caveats:
-**[docs/SETUP.md](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/agent-progress-reporter/docs/SETUP.md)**.
+**[docs/SETUP.md](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/ci/agent-progress-reporter/docs/SETUP.md)**.
 
 ### 4. Run it
 
@@ -117,7 +117,7 @@ Used for Linear Project Updates:
 ## Develop in this monorepo
 
 ```bash
-cd packages/agent-progress-reporter
+cd packages/ci/agent-progress-reporter
 npm install
 npm test
 npm run build
@@ -125,4 +125,4 @@ npm run build
 
 ---
 
-Source: [`packages/agent-progress-reporter/README.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/agent-progress-reporter/README.md)
+Source: [`packages/ci/agent-progress-reporter/README.md`](https://github.com/OpenSourceAGI/dev-tools-starter-agent/blob/master/packages/ci/agent-progress-reporter/README.md)

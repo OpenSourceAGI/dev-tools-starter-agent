@@ -30,7 +30,7 @@ OpenAPI specs.
 | --- | --- | --- |
 | Docs | `/docs/**` | Every page under `content/docs`, with Fumadocs' sidebar, search and TOC. |
 | Package pages | `/docs/(index)/**` | One page per package and app, synced from its `README.md`. |
-| API reference | `/docs/**` | Type tables, dependency graphs and file trees rendered by `packages/code-tree-graph`, generated at build time. |
+| API reference | `/docs/**` | Type tables, dependency graphs and file trees rendered by `packages/ai/code-tree-graph`, generated at build time. |
 | Chat assistant | `/api/chat` | Answers questions against the docs corpus, with Groq for generation and OpenAI for embeddings. |
 | Search | `/api/search` | Fumadocs' full-text index over the same corpus. |
 | Machine-readable | `/llms.txt`, `/llms-full.txt`, `/docs/**.mdx` | The same content for agents; `/docs/:path*.mdx` rewrites to `/llms.mdx/:path*`. |
@@ -133,5 +133,5 @@ reference and the synced package pages ship stale.
 ## Renders `code-tree-graph`
 
 The dependency graphs, file trees and type tables on this site come from
-`packages/code-tree-graph`. A change to that package's props breaks the docs
+`packages/ai/code-tree-graph`. A change to that package's props breaks the docs
 build, not its own tests.

@@ -24,10 +24,10 @@ fetched at runtime.
 ```tsx title="src/components/code-tree-demo.tsx"
 import { DependencyGraph, FileTreeView } from 'code-tree-graph'
 
-<DependencyGraph paths={['../../packages/code-tree-graph']} ignore={['test']} />
+<DependencyGraph paths={['../../packages/ai/code-tree-graph']} ignore={['test']} />
 <FileTreeView
-  paths={['../../packages/code-tree-graph']}
-  ghBase='https://github.com/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/code-tree-graph'
+  paths={['../../packages/ai/code-tree-graph']}
+  ghBase='https://github.com/OpenSourceAGI/dev-tools-starter-agent/tree/master/packages/ai/code-tree-graph'
   ignore={['test']}
 />
 ```

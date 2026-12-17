@@ -48,7 +48,7 @@ jobs:
       matrix:
         include:
           - name: git0-repo-downloader
-            dir: packages/git0-repo-downloader
+            dir: packages/ci/git0-repo-downloader
             runtime: bun
             # --ignore-scripts for the same reason tests.yml's sibling workflow
             # gives: `bun install` resolves the workspace root even when run from
@@ -60,37 +60,37 @@ jobs:
             coverage: true
 
           - name: setup-git-repo
-            dir: packages/setup-git-repo
+            dir: packages/ci/setup-git-repo
             runtime: bun
             install: bun install --ignore-scripts
             coverage: true
 
           - name: agent-progress-reporter
-            dir: packages/agent-progress-reporter
+            dir: packages/ci/agent-progress-reporter
             runtime: bun
             install: bun install --ignore-scripts
             coverage: true
 
           - name: about-system
-            dir: packages/about-system
+            dir: packages/desktop/about-system
             runtime: node
             install: npm install --ignore-scripts --legacy-peer-deps
             coverage: true
 
           - name: web2mobile-wrapper
-            dir: packages/web2mobile-wrapper
+            dir: packages/desktop/web2mobile-wrapper
             runtime: node
             install: npm install --ignore-scripts --legacy-peer-deps
             coverage: true
 
           - name: test-google-login
-            dir: packages/test-google-login
+            dir: packages/testing/test-google-login
             runtime: bun
             install: bun install
             coverage: true
 
           - name: verify-phone-sms
-            dir: packages/verify-phone-sms
+            dir: packages/data/verify-phone-sms
             runtime: node
             install: npm install --ignore-scripts --legacy-peer-deps
             coverage: true
