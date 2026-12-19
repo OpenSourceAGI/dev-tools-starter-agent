@@ -29,6 +29,7 @@ OpenAPI specs.
 | Area | Route | What you get |
 | --- | --- | --- |
 | Docs | `/docs/**` | Every page under `content/docs`, with Fumadocs' sidebar, search and TOC. |
+| Blog | `/blog`, `/blog/tags` | Posts under `content/blog`, with authors, tags, and newer/older navigation. |
 | Package pages | `/docs/(index)/**` | One page per package and app, synced from its `README.md`. |
 | API reference | `/docs/**` | Type tables, dependency graphs and file trees rendered by `packages/ai/code-tree-graph`, generated at build time. |
 | Chat assistant | `/api/chat` | Answers questions against the docs corpus, with Groq for generation and OpenAI for embeddings. |
@@ -39,6 +40,7 @@ OpenAPI specs.
 ## Content comes from two places
 
 - **`content/docs/`** — pages written here by hand.
+- **`content/blog/`** — blog posts. Each file needs `title`, `date`, and optional `description`, `tags`, `authors`, and `image`.
 - **Package READMEs**, copied in by `bun run docs:sync` (or
   `bun ./scripts/sync-readme-docs.ts`), which also runs as part of
   `build:pre`.

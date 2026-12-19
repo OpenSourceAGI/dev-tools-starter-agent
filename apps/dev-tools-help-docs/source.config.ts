@@ -1,4 +1,8 @@
+import { execFile } from 'node:child_process'
+import * as path from 'node:path'
+import { promisify } from 'node:util'
 import {
+  defineCollections,
   defineConfig,
   defineDocs,
   frontmatterSchema,
@@ -9,11 +13,16 @@ import lastModified from 'fumadocs-mdx/plugins/last-modified'
 import type { ElementContent } from 'hast'
 import type { ShikiTransformer } from 'shiki'
 import { z } from 'zod'
-import { execFile } from 'node:child_process'
-import { promisify } from 'node:util'
-import * as path from 'node:path'
+import { blogPageSchema } from './src/lib/fumadocs/blog'
 
 const execFileAsync = promisify(execFile)
+
+export const blog = defineCollections({
+  type: 'doc',
+  dir: 'content/blog',
+  schema: blogPageSchema,
+  async: true,
+})
 
 export const docs = defineDocs({
   docs: {

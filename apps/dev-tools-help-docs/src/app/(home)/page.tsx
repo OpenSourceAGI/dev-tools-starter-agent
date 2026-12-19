@@ -461,6 +461,12 @@ export default function DocsHomepage() {
               Docs
             </a>
             <a
+              href="/blog"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors hidden sm:block"
+            >
+              Blog
+            </a>
+            <a
               href="https://github.com/OpenSourceAGI/starter-app-dev-tools"
               target="_blank"
               rel="noopener noreferrer"

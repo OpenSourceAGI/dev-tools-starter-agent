@@ -1,6 +1,7 @@
 import { Feed } from 'feed'
+import { getPosts } from '@/lib/fumadocs/blog'
 import { title } from '@/lib/layout.shared'
-import { source } from '@/lib/source'
+import { blogAuthors, blogSource, source } from '@/lib/source'
 import { url } from './url'
 
 export async function getRSS() {
@@ -36,6 +37,20 @@ export async function getRSS() {
           name: title,
         },
       ],
+    })
+  }
+
+  for (const post of getPosts(blogSource.getPages(), blogAuthors)) {
+    feed.addItem({
+      id: post.url,
+      title: post.title,
+      description: post.description,
+      link: url(post.url),
+      date: post.date ?? new Date(),
+      author: post.authors.map((author) => ({
+        name: author.name,
+        link: author.url,
+      })),
     })
   }
 
