@@ -21,6 +21,11 @@ export const logo = (
 
 export const linkItems: LinkItemType[] = [
   {
+    text: 'Blog',
+    url: '/blog',
+    active: 'nested-url',
+  },
+  {
     type: 'icon',
     url: 'https://github.com/OpenSourceAGI/StarterDOCS',
     text: 'Github',

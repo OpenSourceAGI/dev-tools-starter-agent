@@ -1,4 +1,4 @@
-import { docs } from 'fumadocs-mdx:collections/server'
+import { blog, docs } from 'fumadocs-mdx:collections/server'
 import {
   type InferMetaType,
   type InferPageType,
@@ -6,13 +6,31 @@ import {
   loader,
 } from 'fumadocs-core/source'
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons'
+import { toFumadocsSource } from 'fumadocs-mdx/runtime/server'
 import { openapiPlugin } from 'fumadocs-openapi/server'
+import type { BlogAuthor } from '@/lib/fumadocs/blog'
 
 export const source = loader({
   baseUrl: '/docs',
   plugins: [pageTreeCodeTitles(), lucideIconsPlugin(), openapiPlugin()],
   source: docs.toFumadocsSource(),
 })
+
+// `defineCollections` doc entries are a page array. Only `defineDocs` adds
+// `toFumadocsSource()`, so the blog loader builds the source from that array.
+export const blogSource = loader({
+  baseUrl: '/blog',
+  source: toFumadocsSource(blog, []),
+})
+
+export const blogAuthors: Record<string, BlogAuthor> = {
+  opensourceagi: {
+    name: 'Open Source AGI',
+    title: 'Documentation',
+    url: 'https://github.com/OpenSourceAGI',
+    image: 'https://avatars.githubusercontent.com/u/228143132?v=4',
+  },
+}
 
 function pageTreeCodeTitles(): LoaderPlugin {
   return {

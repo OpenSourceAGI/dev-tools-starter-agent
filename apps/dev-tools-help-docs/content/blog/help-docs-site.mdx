@@ -1,0 +1,20 @@
+---
+title: The Dev Tools help docs site
+description: How this documentation site is organized, and where package pages, search, and the API reference come from.
+date: 2026-12-19
+tags: [Docs, Announcement]
+authors: [opensourceagi]
+image: /packages/dev-tools-help-docs.svg
+---
+
+This site is the catalog for the Dev Tools monorepo. Each package and app has a page under `/docs`, and the homepage lists the same catalog with search and category filters.
+
+## Where the pages come from
+
+Hand-written guides live in `content/docs`. Package and app pages are synced from each workspace `README.md`, so the docs stay aligned with the published tools.
+
+The API reference is generated from TypeScript types and OpenAPI specs. Search indexes the same corpus, and the chat assistant answers from those pages.
+
+## What to read first
+
+Start with the [introduction](/docs) for the docs layout, then open a package page for install commands and usage. Changelog entries are grouped by month under `/docs/changelog`.
